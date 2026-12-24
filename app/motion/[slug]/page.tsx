@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MOTION_WORKS, findMotionWork } from "../../../lib/motion-works";
+import MotionHeader from "../motion-header";
+import MotionPlayer from "../motion-player";
+import "../motion.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() { return MOTION_WORKS.map(work => ({ slug: work.slug })); }
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const work = findMotionWork((await params).slug);
+  if (!work) return {};
+  return { title: `${work.title} · 모션 갤러리 · Effectary`, description: work.summary, openGraph: { images: [`/motion/${work.slug}.jpg`] } };
+}
+
+export default async function Page({ params }: Props) {
+  const work = findMotionWork((await params).slug);
+  if (!work) notFound();
+  const index = MOTION_WORKS.indexOf(work);
+  const prev = MOTION_WORKS[(index - 1 + MOTION_WORKS.length) % MOTION_WORKS.length];
+  const next = MOTION_WORKS[(index + 1) % MOTION_WORKS.length];
+  const variants = work.variants ?? [{ label: "가로 16:9", file: work.slug, ratio: "16:9" as const }];
+
+  return <main className="motion-page">
+    <MotionHeader />
+    <article className="motion-detail">
+      <Link className="motion-back" href="/motion">← 모션 갤러리</Link>
+      <MotionPlayer title={work.title} variants={variants} />
+      <div className="motion-detail-body">
+        <div className="motion-detail-main">
+          <div className="motion-card-kind">{work.kind}</div>
+          <h1>{work.title}</h1>
+          <p className="motion-lead">{work.summary}</p>
+          <p>{work.story}</p>
+          <h2>쓴 기법</h2>
+          <dl className="motion-techniques">{work.techniques.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.note}</dd></div>)}</dl>
+        </div>
+        <aside className="motion-facts" aria-label="작품 정보">
+          <dl>
+            <div><dt>길이</dt><dd>{work.seconds}초</dd></div>
+            <div><dt>화면</dt><dd>{variants.map(item => item.ratio).join(" · ")} · 30fps</dd></div>
+            <div><dt>만든 방법</dt><dd>{work.method}</dd></div>
+            <div><dt>음악</dt><dd>코드로 합성</dd></div>
+          </dl>
+          <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        </aside>
+      </div>
+      <nav className="motion-pager" aria-label="다른 작품">
+        <Link href={`/motion/${prev.slug}`}><span>← 이전</span><strong>{prev.title}</strong></Link>
+        <Link href={`/motion/${next.slug}`}><span>다음 →</span><strong>{next.title}</strong></Link>
+      </nav>
+    </article>
+    <footer className="compact-footer"><span>© 2026 Shiny Peace</span><p>코드로 만든 모션그래픽 갤러리</p><Link href="/motion">갤러리로 ↑</Link></footer>
+  </main>;
+}

@@ -37,7 +37,7 @@ export default function ResourceLibrary() {
     } catch { setFontStatus("error"); }
   }
   return <main className="resources-page" id="top">
-    <header className="site-header compact-header"><Link className="brand" href="/" aria-label="Effectary 홈"><span className="brand-mark">E</span><span>effectary</span></Link><nav aria-label="주요 메뉴"><Link href="/">효과 탐색</Link><Link href="/systems">디자인 시스템</Link><Link href="/resources" aria-current="page">자료실</Link></nav><span className="header-note">고르고, 조합하고, 바로 써보세요.</span></header>
+    <header className="site-header compact-header"><Link className="brand" href="/" aria-label="Effectary 홈"><span className="brand-mark">E</span><span>effectary</span></Link><nav aria-label="주요 메뉴"><Link href="/">효과 탐색</Link><Link href="/systems">디자인 시스템</Link><Link href="/motion">모션</Link><Link href="/resources" aria-current="page">자료실</Link></nav><span className="header-note">고르고, 조합하고, 바로 써보세요.</span></header>
     <section className="gallery-hero resource-hero"><div className="resource-hero-copy"><div className="eyebrow">DESIGN TOOLBOX <span className="resource-count">{RESOURCES.length} RESOURCES</span></div><h1>디자인에 필요한 것, 한곳에<span className="title-dot">.</span></h1><p>색상과 폰트부터 아바타까지. 어디에 쓰는지 알고 골라보세요.</p></div><HeroVideo /></section>
     <div className="toolbox-shell">
       <div className="toolbox-toolbar"><div className="toolbox-tabs" aria-label="자료 분류">{RESOURCE_CATEGORIES.map(value => <button key={value} aria-pressed={category===value} onClick={()=>setCategory(value)}>{value}</button>)}</div><button className="toolbox-save-filter" aria-pressed={savedOnly} onClick={()=>setSavedOnly(value=>!value)}>♡ 저장함 {favorites.length}</button></div>
