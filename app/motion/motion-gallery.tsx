@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MOTION_KINDS, MOTION_TOTAL_SECONDS, MOTION_WORKS, type MotionWork } from "../../lib/motion-works";
+import { MOTION_KINDS, MOTION_SKILLS, MOTION_TOTAL_SECONDS, MOTION_WORKS, type MotionSkill, type MotionWork } from "../../lib/motion-works";
 import MotionHeader from "./motion-header";
 import "./motion.css";
 
@@ -50,6 +50,7 @@ function MotionCard({ work, reduced }: { work: MotionWork; reduced: boolean }) {
       <h2>{work.title}</h2>
       <div className="motion-card-subject">{work.subject}</div>
       <p>{work.summary}</p>
+      <div className="motion-card-skills">{work.skills.join(" · ")}</div>
       <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
     </div>
   </Link>;
@@ -60,7 +61,25 @@ export default function MotionGallery() {
   const reduced = useReducedMotion();
   const hero = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const works = MOTION_WORKS.filter(work => kind === "전체" || work.kind === kind);
+  const [skill, setSkill] = useState<MotionSkill | null>(null);
+  const inKind = MOTION_WORKS.filter(work => kind === "전체" || work.kind === kind);
+  const works = inKind.filter(work => !skill || work.skills.includes(skill));
+
+  // 주소의 ?skill= 값으로 기법을 고른 채 열 수 있습니다(작품 화면의 기법 링크가 이 주소로 옵니다).
+  useEffect(() => {
+    const sync = () => {
+      const value = new URLSearchParams(window.location.search).get("skill");
+      setSkill(MOTION_SKILLS.find(name => name === value) ?? null);
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const pickSkill = (name: MotionSkill | null) => {
+    setSkill(name);
+    window.history.replaceState(null, "", name ? `/motion?skill=${encodeURIComponent(name)}` : "/motion");
+  };
 
   useEffect(() => {
     if (reduced) hero.current?.pause();
@@ -86,6 +105,16 @@ export default function MotionGallery() {
       <div className="motion-tabs" role="tablist" aria-label="종류">
         {MOTION_KINDS.map(name => <button key={name} type="button" role="tab" aria-selected={kind === name} className={kind === name ? "on" : ""} onClick={() => setKind(name)}>{name}<span>{name === "전체" ? MOTION_WORKS.length : MOTION_WORKS.filter(work => work.kind === name).length}</span></button>)}
       </div>
+      <div className="motion-skills" role="group" aria-label="기법으로 찾기">
+        <span className="motion-skills-label">기법</span>
+        {MOTION_SKILLS.map(name => {
+          const count = inKind.filter(work => work.skills.includes(name)).length;
+          return <button key={name} type="button" aria-pressed={skill === name} disabled={count === 0} className={skill === name ? "on" : ""} onClick={() => pickSkill(skill === name ? null : name)}>{name}<span>{count}</span></button>;
+        })}
+        {skill && <button type="button" className="motion-skills-clear" onClick={() => pickSkill(null)}>지우기 ×</button>}
+      </div>
+      <p className="motion-result" aria-live="polite">{skill ? `${skill} 기법을 쓴 영상 ${works.length}편` : `영상 ${works.length}편`}</p>
+      {works.length === 0 && <p className="motion-empty">이 조건에 맞는 영상이 없습니다. 종류를 전체로 바꿔 보세요.</p>}
       <div className="motion-grid">{works.map(work => <MotionCard key={work.slug} work={work} reduced={reduced} />)}</div>
     </div>
     <footer className="compact-footer"><span>© 2026 Shiny Peace</span><p>코드로 만든 모션그래픽 갤러리</p><a href="#top">맨 위로 ↑</a></footer>
