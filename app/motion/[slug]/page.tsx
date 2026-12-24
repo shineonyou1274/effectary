@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MOTION_WORKS, findMotionWork } from "../../../lib/motion-works";
 import MotionHeader from "../motion-header";
-import MotionPlayer from "../motion-player";
+import MotionPlayer, { type MotionBeats } from "../motion-player";
+import MotionPrompt from "../motion-prompt";
+import motionData from "../../../lib/motion-data.json";
 import "../motion.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,13 +25,14 @@ export default async function Page({ params }: Props) {
   const index = MOTION_WORKS.indexOf(work);
   const prev = MOTION_WORKS[(index - 1 + MOTION_WORKS.length) % MOTION_WORKS.length];
   const next = MOTION_WORKS[(index + 1) % MOTION_WORKS.length];
+  const data = (motionData as Record<string, MotionBeats & { prompt: string }>)[work.slug];
   const variants = work.variants ?? [{ label: "가로 16:9", file: work.slug, ratio: "16:9" as const }];
 
   return <main className="motion-page">
     <MotionHeader />
     <article className="motion-detail">
       <Link className="motion-back" href="/motion">← 모션 갤러리</Link>
-      <MotionPlayer title={work.title} variants={variants} />
+      <MotionPlayer title={work.title} variants={variants} beats={data} />
       <div className="motion-detail-body">
         <div className="motion-detail-main">
           <div className="motion-card-kind">{work.kind}</div>
@@ -38,13 +41,14 @@ export default async function Page({ params }: Props) {
           <p>{work.story}</p>
           <h2>쓴 기법</h2>
           <dl className="motion-techniques">{work.techniques.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.note}</dd></div>)}</dl>
+          {data?.prompt && <MotionPrompt text={data.prompt} />}
         </div>
         <aside className="motion-facts" aria-label="작품 정보">
           <dl>
             <div><dt>길이</dt><dd>{work.seconds}초</dd></div>
             <div><dt>화면</dt><dd>{variants.map(item => item.ratio).join(" · ")} · 30fps</dd></div>
             <div><dt>만든 방법</dt><dd>{work.method}</dd></div>
-            <div><dt>음악</dt><dd>코드로 합성</dd></div>
+            <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>
           </dl>
           <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         </aside>

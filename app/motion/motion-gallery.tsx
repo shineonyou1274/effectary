@@ -23,10 +23,10 @@ function MotionCard({ work, reduced }: { work: MotionWork; reduced: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
 
-  // 마우스가 없는 화면에서는 화면 가운데에 온 카드만 미리보기를 돌립니다.
+  // 화면에 보이는 카드는 마우스를 올리지 않아도 미리보기가 계속 돕니다. 화면 밖으로 나가면 멈춥니다.
   useEffect(() => {
-    if (reduced || !card.current || window.matchMedia("(hover: hover)").matches) return;
-    const observer = new IntersectionObserver(entries => setActive(entries[0].isIntersecting), { rootMargin: "-40% 0px -40% 0px" });
+    if (reduced || !card.current) return;
+    const observer = new IntersectionObserver(entries => setActive(entries[0].isIntersecting), { threshold: 0.35 });
     observer.observe(card.current);
     return () => observer.disconnect();
   }, [reduced]);
@@ -35,13 +35,10 @@ function MotionCard({ work, reduced }: { work: MotionWork; reduced: boolean }) {
     const element = video.current;
     if (!element) return;
     if (active && !reduced) void element.play().catch(() => {});
-    else { element.pause(); element.currentTime = 0; }
+    else element.pause();
   }, [active, reduced]);
 
-  const on = () => { if (window.matchMedia("(hover: hover)").matches) setActive(true); };
-  const off = () => { if (window.matchMedia("(hover: hover)").matches) setActive(false); };
-
-  return <Link ref={card} href={`/motion/${work.slug}`} className={`motion-card ${active ? "playing" : ""}`} onMouseEnter={on} onMouseLeave={off} onFocus={on} onBlur={off}>
+  return <Link ref={card} href={`/motion/${work.slug}`} className={`motion-card ${active ? "playing" : ""}`}>
     <div className="motion-card-frame">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/motion/${work.slug}.jpg`} alt="" loading="lazy" />
