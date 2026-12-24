@@ -223,7 +223,7 @@ export default function Home() {
         <a className="brand" href="#top" aria-label="Effectary 홈"><span className="brand-mark">E</span><span>effectary</span></a>
         <nav aria-label="주요 메뉴">
           <a href="#library" className="active">효과 탐색</a>
-          <Link href="/systems">디자인 시스템</Link>
+          <Link href="/systems">디자인 시스템</Link><Link href="/motion">모션</Link>
           <Link href="/resources">자료실</Link>
           <button onClick={() => { setCategory("저장함"); document.getElementById("library")?.scrollIntoView({ behavior: "smooth" }); }}>저장함 <span className="count">{favorites.length}</span></button>
           <a href="#guide" onClick={() => { const guide = document.getElementById("guide") as HTMLDetailsElement | null; if (guide) guide.open = true; }}>사용법</a>

@@ -43,7 +43,7 @@ export default function SystemsGallery() {
   return <main className="systems-page">
     <header className="site-header compact-header">
       <Link className="brand" href="/" aria-label="Effectary 홈"><span className="brand-mark">E</span><span>effectary</span></Link>
-      <nav aria-label="주요 메뉴"><Link href="/">효과 탐색</Link><Link href="/systems" className="active" aria-current="page">디자인 시스템</Link><Link href="/resources">자료실</Link><button onClick={() => { setSavedOnly(value => !value); document.getElementById("systems-library")?.scrollIntoView({ behavior: "smooth" }); }}>저장함 <span className="count">{favorites.length}</span></button></nav>
+      <nav aria-label="주요 메뉴"><Link href="/">효과 탐색</Link><Link href="/systems" className="active" aria-current="page">디자인 시스템</Link><Link href="/motion">모션</Link><Link href="/resources">자료실</Link><button onClick={() => { setSavedOnly(value => !value); document.getElementById("systems-library")?.scrollIntoView({ behavior: "smooth" }); }}>저장함 <span className="count">{favorites.length}</span></button></nav>
       <span className="header-note">보고, 바꾸고, 내 디자인으로.</span>
     </header>
     <section className="gallery-hero resource-hero" id="top"><div className="resource-hero-copy">
