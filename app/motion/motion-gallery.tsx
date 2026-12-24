@@ -48,6 +48,7 @@ function MotionCard({ work, reduced }: { work: MotionWork; reduced: boolean }) {
     <div className="motion-card-copy">
       <div className="motion-card-kind">{work.kind} · {work.method}</div>
       <h2>{work.title}</h2>
+      <div className="motion-card-subject">{work.subject}</div>
       <p>{work.summary}</p>
       <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
     </div>

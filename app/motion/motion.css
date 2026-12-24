@@ -86,3 +86,8 @@
 .motion-detail-main .motion-prompt-note{font-size:13px;color:#8a8191;margin:8px 0 10px}
 .motion-prompt pre{margin:0;background:#1d1b20;color:#ece8f1;border-radius:12px;padding:18px 20px;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-family:inherit;user-select:all}
 @media(max-width:620px){.motion-beats{padding:12px 13px}.motion-beats-track button{font-size:10px}.motion-prompt pre{font-size:12.5px;padding:15px}}
+.motion-player.square video{aspect-ratio:1/1;width:auto;height:min(78vh,760px);margin:0 auto}
+.motion-card-subject{font-size:12.5px;color:#5d5466;font-weight:600;margin:-1px 0 6px}
+.motion-subject{font-size:15px;color:#6d5dfc;font-weight:600;margin:-4px 0 12px}
+.motion-pager em{display:block;font-style:normal;font-size:12px;color:#8a8191;margin-top:2px}
+.motion-facts dd{max-width:190px}

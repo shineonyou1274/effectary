@@ -51,8 +51,8 @@ export default function MotionPlayer({ title, variants, beats }: { title: string
   const now = sections.find(section => time >= section.start && time < section.end);
 
   return <div className="motion-stage">
-    <div className={`motion-player ${current.ratio === "9:16" ? "tall" : ""}`}>
-      <video ref={video} key={current.file} controls playsInline preload="metadata" poster={`/motion/${current.file}.jpg`} aria-label={`${title} 영상`}>
+    <div className={`motion-player ${current.ratio === "9:16" ? "tall" : current.ratio === "1:1" ? "square" : ""}`}>
+      <video ref={video} key={current.file} controls playsInline preload="metadata" poster={`/motion/${current.poster ?? current.file}.jpg`} aria-label={`${title} 영상`}>
         <source src={`/motion/${current.file}.mp4`} type="video/mp4" />
       </video>
       {variants.length > 1 && <div className="motion-variants" role="group" aria-label="화면 비율">
