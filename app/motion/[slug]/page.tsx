@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   const data = (motionData as Record<string, MotionBeats & { prompt: string }>)[work.slug];
   const variants = work.variants ?? [{ label: "가로 16:9", file: work.slug, ratio: "16:9" as const }];
 
-  return <main className="motion-page">
+  return <main className="motion-page" id="top">
     <MotionHeader />
     <article className="motion-detail">
       <Link className="motion-back" href="/motion">← 모션 갤러리</Link>

@@ -67,7 +67,7 @@ export default function MotionGallery() {
     else void hero.current?.play().catch(() => {});
   }, [reduced]);
 
-  return <main className="motion-page">
+  return <main className="motion-page" id="top">
     <MotionHeader />
     <section className="gallery-hero motion-hero">
       <div className="motion-hero-copy">
