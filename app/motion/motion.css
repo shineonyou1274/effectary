@@ -91,3 +91,21 @@
 .motion-subject{font-size:15px;color:#6d5dfc;font-weight:600;margin:-4px 0 12px}
 .motion-pager em{display:block;font-style:normal;font-size:12px;color:#8a8191;margin-top:2px}
 .motion-facts dd{max-width:190px}
+.motion-tabs{margin-bottom:10px}
+.motion-skills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.motion-skills-label{font-size:12px;font-weight:700;color:#8a8191;margin-right:4px}
+.motion-skills button{border:1px solid #e0dae3;border-radius:999px;background:#fff;color:#5d5466;padding:6px 12px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.motion-skills button span{font-size:11px;color:#a59cac}
+.motion-skills button.on{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
+.motion-skills button.on span{color:#dcd7ff}
+.motion-skills button:disabled{opacity:.4;cursor:default}
+.motion-skills button.motion-skills-clear{border-color:transparent;background:none;color:#6d5dfc;padding:6px 6px}
+.motion-result{font-size:12.5px;color:#8a8191;margin:0 0 16px}
+.motion-empty{padding:40px 0;text-align:center;color:#756a7e;font-size:14px}
+.motion-card-skills{font-size:12px;color:#6d5dfc;font-weight:600;margin:0 0 8px}
+.motion-facts-skills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.motion-facts-skills span{font-size:12px;color:#8a8191;font-weight:700;margin-right:2px}
+.motion-facts-skills a{border:1px solid #d9d4ff;border-radius:999px;padding:4px 10px;font-size:12px;color:#6d5dfc;background:#f6f5ff;text-decoration:none}
+.motion-facts-skills a:hover{background:#6d5dfc;color:#fff}
+@media(max-width:620px){.motion-skills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.motion-skills button{flex:none}}
+.motion-skills-label{flex:none;white-space:nowrap}
