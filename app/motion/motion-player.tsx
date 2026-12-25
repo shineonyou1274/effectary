@@ -16,7 +16,7 @@ export type MotionBeats = {
 const SECTION: Record<string, [string, string]> = {
   intro: ["도입", "calm"], journey: ["여정", "calm"], roads: ["길", "calm"], build: ["건설", "calm"], insert: ["인서트", "calm"],
   alive: ["낮", "calm"], dusk: ["해 질 녘", "calm"], main: ["본편", "calm"], open: ["오프닝", "calm"],
-  groove: ["그루브", "calm"], layers: ["레이어", "calm"], reveal: ["리빌", "calm"], outro: ["마무리", "calm"],
+  groove: ["그루브", "calm"], layers: ["레이어", "calm"], reveal: ["리빌", "calm"], outro: ["마무리", "calm"], mend: ["회복", "calm"], rise: ["고조", "roll"],
   hook: ["연타", "roll"], hook2: ["연타", "roll"], roll: ["연타", "roll"],
   silence: ["무음", "hush"], drop: ["드롭", "drop"], logo: ["로고", "logo"],
 };
@@ -69,10 +69,10 @@ export default function MotionPlayer({ title, variants, beats }: { title: string
         {sections.map((section, i) => <button key={i} type="button" className={`tone-${section.tone} ${now === section ? "now" : ""}`} style={{ left: `${section.start / total * 100}%`, width: `${(section.end - section.start) / total * 100}%` }} onClick={() => seek(section.start)} aria-label={`${section.label} 구간, ${section.start.toFixed(1)}초부터 재생`}>
           <span>{section.label}</span>
         </button>)}
-        {beats.silences.map(([start, end], i) => <i key={i} className="motion-beats-hush" style={{ left: `${start / total * 100}%`, width: `${(end - start) / total * 100}%` }} title="무음 한 박" />)}
+        {beats.silences.map(([start, end], i) => <i key={i} className="motion-beats-hush" style={{ left: `${start / total * 100}%`, width: `${(end - start) / total * 100}%` }} title="무음" />)}
         <i className="motion-beats-needle" style={{ left: `${Math.min(time / total, 1) * 100}%` }} />
       </div>
-      <p>구간을 누르면 그 시점부터 재생합니다. 빗금은 드롭 직전에 소리를 비우는 무음 한 박입니다.</p>
+      <p>구간을 누르면 그 시점부터 재생합니다.{beats.silences.length > 0 && " 빗금은 소리를 비우는 무음 구간입니다."}</p>
     </section>}
   </div>;
 }

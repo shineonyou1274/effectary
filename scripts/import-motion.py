@@ -24,5 +24,7 @@ for slug, folder in FOLDERS.items():
         "logo": round(t["logo"], 3) if "logo" in t else None,
         "prompt": m.group(1).strip() if m else "",
     }
+# 시간표 파일이 없는 예전 작품은 소스와 음원에서 옮겨 적은 값을 씁니다.
+data.update(json.loads((pathlib.Path(__file__).resolve().parent / "motion-older.json").read_text()))
 out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 print("wrote", out)
