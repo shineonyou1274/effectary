@@ -50,7 +50,7 @@ export default async function Page({ params }: Props) {
             <div><dt>길이</dt><dd>{work.seconds}초</dd></div>
             <div><dt>화면</dt><dd>{variants.map(item => item.ratio).join(" · ")} · 30fps</dd></div>
             <div><dt>만든 방법</dt><dd>{work.method}</dd></div>
-            <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>
+            {work.music !== null && <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>}
           </dl>
           <div className="motion-facts-skills"><span>기법</span>{work.skills.map(name => <Link key={name} href={`/motion?skill=${encodeURIComponent(name)}`}>{name}</Link>)}</div>
           <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
