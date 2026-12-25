@@ -16,6 +16,7 @@ export type MotionBeats = {
 const SECTION: Record<string, [string, string]> = {
   intro: ["도입", "calm"], journey: ["여정", "calm"], roads: ["길", "calm"], build: ["건설", "calm"], insert: ["인서트", "calm"],
   alive: ["낮", "calm"], dusk: ["해 질 녘", "calm"], main: ["본편", "calm"], open: ["오프닝", "calm"],
+  groove: ["그루브", "calm"], layers: ["레이어", "calm"], reveal: ["리빌", "calm"], outro: ["마무리", "calm"],
   hook: ["연타", "roll"], hook2: ["연타", "roll"], roll: ["연타", "roll"],
   silence: ["무음", "hush"], drop: ["드롭", "drop"], logo: ["로고", "logo"],
 };
