@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
           <p>{work.story}</p>
           <h2>쓴 기법</h2>
           <dl className="motion-techniques">{work.techniques.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.note}</dd></div>)}</dl>
-          {data?.prompt && <MotionPrompt text={data.prompt} />}
+          {data?.prompt ? <MotionPrompt text={data.prompt} /> : work.prompt && <MotionPrompt text={work.prompt} title="따라 만드는 프롬프트" note="같은 방식으로 만들어 볼 수 있는 요청문입니다. 사진을 한 장 붙이고 대괄호 안을 바꿔서 써 보세요." />}
         </div>
         <aside className="motion-facts" aria-label="작품 정보">
           <dl>
@@ -50,7 +50,7 @@ export default async function Page({ params }: Props) {
             <div><dt>길이</dt><dd>{work.seconds}초</dd></div>
             <div><dt>화면</dt><dd>{variants.map(item => item.ratio).join(" · ")} · 30fps</dd></div>
             <div><dt>만든 방법</dt><dd>{work.method}</dd></div>
-            {work.music !== null && <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>}
+            <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>
           </dl>
           <div className="motion-facts-skills"><span>기법</span>{work.skills.map(name => <Link key={name} href={`/motion?skill=${encodeURIComponent(name)}`}>{name}</Link>)}</div>
           <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
