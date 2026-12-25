@@ -26,6 +26,8 @@ export type MotionWork = {
   story: string;
   techniques: MotionTechnique[];
   variants?: MotionVariant[];
+  // 음악을 어떻게 만들었는지 모를 때 null 로 두면 작품 정보에서 음악 줄을 뺍니다.
+  music?: null;
 };
 
 export const MOTION_WORKS: MotionWork[] = [
@@ -577,6 +579,19 @@ export const MOTION_WORKS: MotionWork[] = [
       { name: "평면에서 입체로", note: "긴 망원으로 납작하게 보이다가, 화각을 넓히며 다가가 깊이를 한 번에 드러냅니다." },
       { name: "단면 매치 컷", note: "위에서 본 둥근 단면을 줄여 제목 글자의 ㅇ 자리에 정확히 앉힙니다." },
     ],
+  },
+  {
+    slug: "museum-cut", title: "건축 단면", subject: "국립중앙박물관을 잘라 봤다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "3D 코드",
+    tags: ["9:16", "층별 단면", "옆으로 훑기"],
+    summary: "박물관 외벽이 갈라지고, 층마다 다른 전시실을 옆으로 훑어 봅니다.",
+    story: "연못에 비친 박물관을 향해 다가가면 외벽이 갈라지며 속이 드러납니다. 둥근 중앙 홀을 지나 1·2·3층 전시실을 한 화면에서 옆으로 훑고, 달항아리와 금관, 사유의 방, 대동여지도를 차례로 만납니다. 끝에는 경천사지 십층석탑을 올려다보고, 다시 바깥으로 나와 관람객 수로 마무리합니다. 공개 자료를 바탕으로 다시 구성한 화면이며, 유물은 실제보다 크게 표현했습니다.",
+    techniques: [
+      { name: "건축 단면", note: "앞벽을 걷어 내고 층마다 방을 나란히 보여 줘 건물의 구조를 한눈에 읽게 합니다." },
+      { name: "붉은 절단선", note: "잘린 바닥과 천장만 빨갛게 칠해 어디를 잘랐는지 또렷하게 알려 줍니다." },
+      { name: "크기 비교", note: "사람들을 석탑 곁에 세우고 높이를 재는 선을 붙여 13.5m를 느끼게 합니다." },
+    ],
+    variants: [{ label: "세로 9:16", file: "museum-cut", ratio: "9:16", poster: "museum-cut-poster" }],
+    music: null,
   },
 ];
 
