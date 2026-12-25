@@ -7,10 +7,11 @@ FOLDERS = {"reel": "reel2", "logo3d": "logo3d", "chrome": "chrome", "keynote": "
            "tunnel": "tunnel", "infinite-zoom": "infinite-zoom", "isometric": "isometric", "papertown": "papertown", "lighthouse": "lighthouse",
            "effectary-launch": "effectary-launch", "effectary-demo": "effectary-demo", "explainer": "explainer", "velune": "velune",
            "liquid": "liquid", "glitch": "glitch", "chart-race": "chart-race", "split-screen": "split-screen", "parallax": "parallax", "map-route": "map-route",
-           "receipt": "receipt", "soft-sheet": "soft-sheet", "pixel-voxel": "pixel-voxel", "chronicle": "chronicle"}
+           "receipt": "receipt", "soft-sheet": "soft-sheet", "pixel-voxel": "pixel-voxel", "chronicle": "chronicle",
+           "line-boil": "line-boil", "cutout": "cutout", "assembly": "assembly", "neon": "neon", "type-mask": "type-mask", "handwriting": "handwriting"}
 # 새 작품의 구간 이름을 화면의 구간 이름표에 맞춥니다.
 RENAME = {"build": "hook"}
-NEW = {"liquid", "glitch", "chart-race", "split-screen", "parallax", "map-route", "receipt", "soft-sheet", "pixel-voxel", "chronicle"}
+NEW = {"liquid", "glitch", "chart-race", "split-screen", "parallax", "map-route", "receipt", "soft-sheet", "pixel-voxel", "chronicle", "line-boil", "cutout", "assembly", "neon", "type-mask", "handwriting"}
 data = {}
 for slug, folder in FOLDERS.items():
     t = json.load(open(src / folder / "build" / "timeline.json"))
@@ -24,5 +25,7 @@ for slug, folder in FOLDERS.items():
         "logo": round(t["logo"], 3) if "logo" in t else None,
         "prompt": m.group(1).strip() if m else "",
     }
+# 시간표 파일이 없는 예전 작품은 소스와 음원에서 옮겨 적은 값을 씁니다.
+data.update(json.loads((pathlib.Path(__file__).resolve().parent / "motion-older.json").read_text()))
 out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
 print("wrote", out)
