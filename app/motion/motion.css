@@ -109,3 +109,24 @@
 .motion-facts-skills a:hover{background:#6d5dfc;color:#fff}
 @media(max-width:620px){.motion-skills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.motion-skills button{flex:none}}
 .motion-skills-label{flex:none;white-space:nowrap}
+
+/* 찾기와 태그 */
+.motion-shell{scroll-margin-top:64px}
+.motion-search{display:flex;gap:10px;align-items:center;margin-bottom:14px;max-width:560px;position:relative}
+.motion-search label{flex:none;font-size:12px;font-weight:700;color:#8a8191}
+.motion-search input{flex:1;min-width:0;height:42px;border:1px solid #d8d1dd;border-radius:9px;background:#fff;color:#302b32;font:inherit;font-size:16px;padding:0 84px 0 13px;appearance:none}
+.motion-search input::placeholder{color:#8a8191;font-size:14px}
+.motion-search input::-webkit-search-cancel-button{display:none}
+.motion-search input::-webkit-calendar-picker-indicator{display:none!important}
+.motion-search input:focus-visible{outline:2px solid #6d5dfc;outline-offset:1px;border-color:#6d5dfc}
+.motion-search button{position:absolute;right:6px;top:6px;height:30px;border:0;border-radius:6px;background:#f3f0f6;color:#5d5466;font-size:12px;padding:0 10px;cursor:pointer}
+.motion-card{position:relative}
+.motion-card h2 a{color:inherit;text-decoration:none}
+.motion-card h2 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}
+.motion-card h2 a:focus-visible{outline:none}
+.motion-card h2 a:focus-visible::after{outline:2px solid #6d5dfc;outline-offset:-2px}
+.motion-card-copy li{position:relative;z-index:2;padding:0;background:none}
+.motion-card-copy li button,.motion-facts li a{display:block;border:0;font:inherit;font-size:11px;line-height:1.5;color:#5d5466;background:#f3f0f6;border-radius:5px;padding:4px 8px;cursor:pointer;text-decoration:none}
+.motion-facts li{padding:0;background:none}
+.motion-card-copy li button:hover,.motion-card-copy li button:focus-visible,.motion-facts li a:hover,.motion-facts li a:focus-visible{background:#6d5dfc;color:#fff;outline:none}
+.motion-empty button{border:0;background:none;color:#6d5dfc;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}

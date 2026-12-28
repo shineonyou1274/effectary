@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
             <div><dt>음악</dt><dd>코드로 합성{data ? ` · ${data.bpm} BPM` : ""}</dd></div>
           </dl>
           <div className="motion-facts-skills"><span>기법</span>{work.skills.map(name => <Link key={name} href={`/motion?skill=${encodeURIComponent(name)}`}>{name}</Link>)}</div>
-          <ul>{work.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul>{work.tags.map(tag => <li key={tag}><Link href={`/motion?q=${encodeURIComponent(tag)}`}>{tag}</Link></li>)}</ul>
         </aside>
       </div>
       <nav className="motion-pager" aria-label="다른 작품">
