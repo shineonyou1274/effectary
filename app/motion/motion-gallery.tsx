@@ -49,6 +49,7 @@ function MotionCard({ work, reduced, onTag }: { work: MotionWork; reduced: boole
     <div className="motion-card-copy">
       <div className="motion-card-kind">{work.kind} · {work.method}</div>
       <h2><Link href={`/motion/${work.slug}`}>{work.title}</Link></h2>
+      <div className="motion-card-effect">{work.effect}</div>
       <div className="motion-card-subject">{work.subject}</div>
       <p>{work.summary}</p>
       <div className="motion-card-skills">{work.skills.join(" · ")}</div>

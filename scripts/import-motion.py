@@ -10,10 +10,10 @@ FOLDERS = {"reel": "reel2", "logo3d": "logo3d", "chrome": "chrome", "keynote": "
            "receipt": "receipt", "soft-sheet": "soft-sheet", "pixel-voxel": "pixel-voxel", "chronicle": "chronicle",
            "line-boil": "line-boil", "cutout": "cutout", "assembly": "assembly", "neon": "neon", "type-mask": "type-mask", "handwriting": "handwriting", "cutaway": "cutaway", "bae": "bae", "nun": "nun", "seom": "seom", "gil": "gil", "bam": "bam",
            "glass": "glass", "ascii": "ascii", "datamosh": "datamosh", "flow": "flow",
-           "chain": "chain", "bullet": "bullet", "knolling": "knolling", "round": "round"}
+           "chain": "chain", "bullet": "bullet", "knolling": "knolling", "round": "round", "diaper": "diaper", "fieldtrip": "fieldtrip", "grow": "grow"}
 # 새 작품의 구간 이름을 화면의 구간 이름표에 맞춥니다.
 RENAME = {"build": "hook", "tour": "journey", "break": "mend"}
-NEW = {"liquid", "glitch", "chart-race", "split-screen", "parallax", "map-route", "receipt", "soft-sheet", "pixel-voxel", "chronicle", "line-boil", "cutout", "assembly", "neon", "type-mask", "handwriting", "cutaway", "bae", "nun", "seom", "gil", "bam", "glass", "ascii", "datamosh", "flow", "chain", "bullet", "knolling", "round"}
+NEW = {"liquid", "glitch", "chart-race", "split-screen", "parallax", "map-route", "receipt", "soft-sheet", "pixel-voxel", "chronicle", "line-boil", "cutout", "assembly", "neon", "type-mask", "handwriting", "cutaway", "bae", "nun", "seom", "gil", "bam", "glass", "ascii", "datamosh", "flow", "chain", "bullet", "knolling", "round", "diaper", "fieldtrip", "grow"}
 data = {}
 for slug, folder in FOLDERS.items():
     t = json.load(open(src / folder / "build" / "timeline.json"))
