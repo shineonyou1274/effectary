@@ -7,7 +7,7 @@ const plain = (text: string) => text.normalize("NFC").toLowerCase().replace(/[^\
 const ALIASES: Record<string, string> = {
   파티클: "입자", particle: "입자", particles: "입자", 타이포그래피: "타이포", typography: "타이포", transition: "전환", camera: "카메라",
   morph: "모프", morphing: "모프", 모핑: "모프", matchcut: "매치 컷", glitch: "글리치", tunnel: "터널", parallax: "패럴랙스", logo: "로고", glass: "유리", neon: "네온",
-  도미노: "연쇄 반응", 슬로모션: "슬로 모션", slowmotion: "슬로 모션", 매치컷: "매치 컷", graphicmatch: "형태 매치 컷", 탑뷰: "top view", 정렬: "놀링", 타임랩스: "타임랩스 조명", timelapse: "타임랩스 조명", 스톱트릭: "바꿔치기 컷", 바꿔치기: "바꿔치기 컷",
+  도미노: "연쇄 반응", 슬로모션: "슬로 모션", slowmotion: "슬로 모션", 매치컷: "매치 컷", graphicmatch: "형태 매치 컷", 탑뷰: "top view", 정렬: "놀링", 타임랩스: "타임랩스 조명", timelapse: "타임랩스 조명", 스톱트릭: "바꿔치기 컷", 바꿔치기: "바꿔치기 컷", 의인화: "사물 의인화", personification: "사물 의인화",
 };
 
 const names = (work: MotionWork) => [work.title, work.subject, work.kind, work.method, ...work.skills, ...work.tags, ...work.techniques.map(item => item.name)].map(plain);

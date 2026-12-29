@@ -43,7 +43,7 @@ export default async function Page({ params }: Props) {
           <p>{work.story}</p>
           <h2>쓴 기법</h2>
           <dl className="motion-techniques">{work.techniques.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.note}</dd></div>)}</dl>
-          {data?.prompt ? <MotionPrompt text={data.prompt} /> : work.prompt && <MotionPrompt text={work.prompt} title="따라 만드는 프롬프트" note="같은 방식으로 만들어 볼 수 있는 요청문입니다. 사진을 한 장 붙이고 대괄호 안을 바꿔서 써 보세요." />}
+          {data?.prompt ? <MotionPrompt text={data.prompt} /> : work.prompt && <MotionPrompt text={work.prompt} title="따라 만드는 프롬프트" note={`같은 방식으로 만들어 볼 수 있는 요청문입니다. ${work.prompt.includes("[") ? "사진을 한 장 붙이고 대괄호 안을" : "등장하는 물건과 장소를"} 바꿔서 써 보세요.`} />}
         </div>
         <aside className="motion-facts" aria-label="작품 정보">
           <dl>
