@@ -16,6 +16,8 @@ export type MotionWork = {
   // title 은 기법 이름, subject 는 무엇을 다룬 영상인지(브랜드, 소재)입니다.
   title: string;
   subject: string;
+  // 어떤 효과인지 카드에서 바로 알 수 있게 쉬운 말로 적은 한 줄입니다.
+  effect: string;
   // 기법 묶음. 갤러리에서 이 이름으로 찾습니다.
   skills: MotionSkill[];
   kind: MotionKind;
@@ -32,7 +34,7 @@ export type MotionWork = {
 
 export const MOTION_WORKS: MotionWork[] = [
   {
-    slug: "reel", title: "매치 컷 쇼릴", subject: "Shiny Peace 쇼릴", skills: ["전환·매치 컷", "박자 연출", "타이포"], kind: "타이포", seconds: 15, method: "캔버스 2D",
+    slug: "reel", title: "매치 컷 쇼릴", subject: "Shiny Peace 쇼릴", effect: "같은 자리의 점이 컷마다 다른 도형으로 바뀐다", skills: ["전환·매치 컷", "박자 연출", "타이포"], kind: "타이포", seconds: 15, method: "캔버스 2D",
     tags: ["매치 컷", "하드 컷", "타이틀 카드"],
     summary: "라임색 점 하나가 처음부터 끝까지 주인공인 15초 쇼릴.",
     story: "거의 검은 바탕에 흰 글자, 강조색은 형광 라임 하나만 씁니다. 컷이 바뀔 때마다 점이 같은 자리, 같은 크기에서 다음 장면의 도형으로 이어집니다.",
@@ -43,7 +45,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "logo3d", title: "3D 로고 리빌", subject: "Shiny Peace 로고", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "로고·오프닝", seconds: 15, method: "three.js",
+    slug: "logo3d", title: "3D 로고 리빌", subject: "Shiny Peace 로고", effect: "조각이 날아와 붙으며 입체 로고가 된다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "로고·오프닝", seconds: 15, method: "three.js",
     tags: ["얕은 심도", "아크 숏", "속도 변화"],
     summary: "45개 조각이 박자마다 날아와 입체 글자로 붙는 로고 공개.",
     story: "조각 하나를 아주 가까이서 보여 주며 시작합니다. 낮은 카메라가 글자를 따라 돌고, 붙을 자리에는 보라 윤곽이 먼저 켜집니다. 조각은 공중에서 거의 멈췄다가 박에 맞춰 꽂힙니다.",
@@ -54,7 +56,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "chrome", title: "액체 금속 로고", subject: "Motion Studio 로고", skills: ["3D", "빛과 색", "카메라 무빙"], kind: "로고·오프닝", seconds: 15, method: "레이마칭 셰이더",
+    slug: "chrome", title: "액체 금속 로고", subject: "Motion Studio 로고", effect: "녹은 금속 방울이 갈라져 글자가 된다", skills: ["3D", "빛과 색", "카메라 무빙"], kind: "로고·오프닝", seconds: 15, method: "레이마칭 셰이더",
     tags: ["액체 금속", "반사", "돌리 아웃"],
     summary: "크롬 방울 하나가 떨다가 갈라져 금속 글자가 되는 로고.",
     story: "어둠 속 크롬 방울에 띠 조명이 미끄러집니다. 방울은 박마다 점점 크게 떨다가 여러 방울로 갈라지고, 한 줄로 늘어선 뒤 글자가 됩니다.",
@@ -65,7 +67,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "keynote", title: "키노트 제품 공개", subject: "가상의 스피커 몽돌", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "로고·오프닝", seconds: 20, method: "three.js",
+    slug: "keynote", title: "키노트 제품 공개", subject: "가상의 스피커 몽돌", effect: "어두운 무대에서 조명과 함께 제품이 드러난다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "로고·오프닝", seconds: 20, method: "three.js",
     tags: ["역광 실루엣", "인서트 컷", "숫자 카운트"],
     summary: "가상의 조약돌 스피커를 무대에서 공개하는 키노트 오프닝.",
     story: "검은 무대에서 역광으로 윤곽선만 보여 주다가 초근접 컷 세 개를 넣고, 한 박 무음 뒤 조명을 모두 켭니다. 제품 주위를 천천히 도는 동안 숫자가 하나씩 올라갑니다.",
@@ -76,7 +78,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "bauhaus", title: "바우하우스 도형", subject: "Effectary 포스터", skills: ["타이포", "카메라 무빙"], kind: "로고·오프닝", seconds: 15, method: "캔버스 2D",
+    slug: "bauhaus", title: "바우하우스 도형", subject: "Effectary 포스터", effect: "기본 도형을 격자에 맞춰 붙여 글자를 만든다", skills: ["타이포", "카메라 무빙"], kind: "로고·오프닝", seconds: 15, method: "캔버스 2D",
     tags: ["격자", "도형 글자", "풀 아웃"],
     summary: "원, 반원, 사각, 삼각이 격자에 붙으며 글자를 조립하는 포스터.",
     story: "크림색 종이에 검정과 원색 셋만 씁니다. 글꼴 없이 도형으로 글자를 만들고, 큰 파란 원이 다음 컷에서 그대로 글자 C가 됩니다. 끝은 느리게 물러나 포스터 전체를 보여 줍니다.",
@@ -87,7 +89,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "kinetic-type", title: "키네틱 타이포그래피", subject: "Effectary 문구", skills: ["타이포", "박자 연출"], kind: "타이포", seconds: 20, method: "캔버스 2D",
+    slug: "kinetic-type", title: "키네틱 타이포그래피", subject: "Effectary 문구", effect: "글자의 크기와 움직임만으로 이야기한다", skills: ["타이포", "박자 연출"], kind: "타이포", seconds: 20, method: "캔버스 2D",
     tags: ["글자만", "가변 폭 글꼴", "낱말 연타"],
     summary: "사진도 그림도 없이 글자와 선만으로 끌고 가는 20초.",
     story: "낱말이 박자에 하나씩 나오고, 연타에서는 타격마다 낱말과 바탕색이 함께 바뀝니다. 영어 낱말은 좁은 폭에서 넓은 폭으로 늘어나고, 큰 글자 안에는 글자 띠가 흐릅니다.",
@@ -98,7 +100,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "tunnel", title: "3D 터널 플라이스루", subject: "끝까지 가 보면", skills: ["카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
+    slug: "tunnel", title: "3D 터널 플라이스루", subject: "끝까지 가 보면", effect: "카메라가 터널 속을 앞으로만 날아간다", skills: ["카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
     tags: ["Tunnel Fly-through", "원테이크", "소실점"],
     summary: "터널 플라이스루는 카메라가 소실점을 향해 입체 터널 속을 계속 날아가는 기법입니다. 컷 없이 20초를 앞으로만 가고, 끝에는 빛이 있습니다.",
     story: "소실점은 화면 한가운데에서 움직이지 않고, 터널의 모양만 한 마디마다 바뀝니다. 다음 모양은 멀리서 미리 보이다가 박자에 맞춰 카메라를 지나갑니다.",
@@ -109,7 +111,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "infinite-zoom", title: "무한 줌", subject: "안으로, 더 안으로", skills: ["카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
+    slug: "infinite-zoom", title: "무한 줌", subject: "안으로, 더 안으로", effect: "한 장면 속으로 계속 파고들면 다음 장면이 나온다", skills: ["카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
     tags: ["지수 줌", "패럴랙스", "골든 아워"],
     summary: "창문 속으로, 찻잔 속으로. 다섯 장면을 컷 없이 파고드는 줌.",
     story: "해 질 녘 언덕 위의 집에서 시작해 창문, 책상, 찻잔으로 계속 들어갑니다. 앞쪽은 빨리, 먼 쪽은 느리게 커져 깊이가 생깁니다.",
@@ -120,7 +122,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "isometric", title: "아이소메트릭 도시", subject: "한 칸씩, 도시가 된다", skills: ["카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
+    slug: "isometric", title: "아이소메트릭 도시", subject: "한 칸씩, 도시가 된다", effect: "비스듬히 내려다본 격자 위에 건물이 솟는다", skills: ["카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
     tags: ["등각 투영", "틸트 시프트", "낮에서 밤"],
     summary: "빈 격자에 건물이 박자마다 솟아 작은 도시가 됩니다.",
     story: "윗면은 밝게, 왼면은 중간, 오른면은 어둡게 칠해 입체로 보이게 합니다. 낮에서 해 질 녘, 밤으로 흐르고 드롭에서 창 불이 파도처럼 켜집니다.",
@@ -131,7 +133,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "papertown", title: "팝업북", subject: "종이로 접은 마을", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "일러스트", seconds: 20, method: "three.js",
+    slug: "papertown", title: "팝업북", subject: "종이로 접은 마을", effect: "책을 펼치듯 종이가 접혀 올라와 입체가 된다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "일러스트", seconds: 20, method: "three.js",
     tags: ["팝업북", "크레인 업", "긴 그림자"],
     summary: "흰 종이 한 장에서 팝업북처럼 마을이 접혀 올라옵니다.",
     story: "집, 나무, 다리, 시계탑이 경첩을 따라 박자마다 하나씩 섭니다. 카메라는 책상 높이에서 시작해 끊김 없이 올라가고, 늦은 오후의 낮은 햇빛이 긴 그림자를 만듭니다.",
@@ -142,7 +144,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "lighthouse", title: "역광 배경화", subject: "해 뜰 녘의 등대", skills: ["빛과 색", "카메라 무빙"], kind: "일러스트", seconds: 20, method: "캔버스 2D",
+    slug: "lighthouse", title: "역광 배경화", subject: "해 뜰 녘의 등대", effect: "빛이 뒤에서 비쳐 주인공의 윤곽만 빛난다", skills: ["빛과 색", "카메라 무빙"], kind: "일러스트", seconds: 20, method: "캔버스 2D",
     tags: ["역광", "패럴랙스", "색 전환"],
     summary: "남색 새벽이 금빛 아침으로 바뀌는 한 장면.",
     story: "외곽선 없이 색 면과 붓 자국으로 그린 배경화입니다. 해가 등대 뒤 수평선을 넘는 순간 빛줄기가 퍼지고, 카메라는 20초 내내 아주 느리게 다가갑니다.",
@@ -153,7 +155,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "effectary-launch", title: "런칭 필름", subject: "Effectary 출시 영상", skills: ["UI·데이터", "타이포"], kind: "제품·설명", seconds: 30, method: "캔버스 2D",
+    slug: "effectary-launch", title: "런칭 필름", subject: "Effectary 출시 영상", effect: "불편한 상황에서 시작해 새 서비스를 소개한다", skills: ["UI·데이터", "타이포"], kind: "제품·설명", seconds: 30, method: "캔버스 2D",
     tags: ["런칭 필름", "모프", "숫자"],
     summary: "효과 하나 찾으려고 탭을 스무 개 열던 일에서 시작하는 30초.",
     story: "흰 사각형 하나가 브라우저 창, 카드, 코드 창으로 모양을 바꾸며 이야기를 이어 갑니다. 탐색, 조절, 복사 세 단계를 차례로 보여 주고 로고로 맺습니다.",
@@ -164,7 +166,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "effectary-demo", title: "UI 데모", subject: "Effectary 편집기", skills: ["UI·데이터", "카메라 무빙"], kind: "제품·설명", seconds: 25, method: "캔버스 2D",
+    slug: "effectary-demo", title: "UI 데모", subject: "Effectary 편집기", effect: "실제 화면을 따라가며 쓰는 법을 보여 준다", skills: ["UI·데이터", "카메라 무빙"], kind: "제품·설명", seconds: 25, method: "캔버스 2D",
     tags: ["UI 데모", "커서", "확대 창"],
     summary: "선택, 조절, 복사. 사이트 쓰는 법을 25초로 보여 줍니다.",
     story: "스크린샷 없이 사이트 화면을 캔버스에 다시 그렸습니다. 커서는 곡선을 그리며 움직이고 클릭은 박자에 맞습니다. 조작하는 곳은 확대 창으로 크게 보여 줍니다.",
@@ -175,7 +177,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "explainer", title: "설명 영상", subject: "모션그래픽은 코드로 어떻게 만들어질까", skills: ["UI·데이터", "박자 연출"], kind: "제품·설명", seconds: 45, method: "캔버스 2D",
+    slug: "explainer", title: "설명 영상", subject: "모션그래픽은 코드로 어떻게 만들어질까", effect: "어려운 과정을 단계별 그림으로 풀어 준다", skills: ["UI·데이터", "박자 연출"], kind: "제품·설명", seconds: 45, method: "캔버스 2D",
     tags: ["설명 영상", "자막", "주인공 도형"],
     summary: "박자 격자에서 영상 파일까지, 다섯 단계로 설명합니다.",
     story: "주황 원 하나가 주인공입니다. 메트로놈 추, 슬라이더 손잡이, 공, 재생 버튼, 마침표로 바뀌며 장면을 잇습니다. 내레이션 없이 화면 아래 한 줄 자막으로 말합니다.",
@@ -186,7 +188,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "velune", title: "메타포 매치 컷", subject: "가상의 카메라 VELUNE C1", skills: ["전환·매치 컷", "박자 연출", "빛과 색"], kind: "제품·설명", seconds: 15, method: "이미지 + 코드 편집",
+    slug: "velune", title: "메타포 매치 컷", subject: "가상의 카메라 VELUNE C1", effect: "둥근 물건을 렌즈에 빗대어 컷으로 잇는다", skills: ["전환·매치 컷", "박자 연출", "빛과 색"], kind: "제품·설명", seconds: 15, method: "이미지 + 코드 편집",
     tags: ["메타포 매치 컷", "연타", "자막"],
     summary: "세상의 모든 원은 렌즈가 된다. 가상의 카메라 광고.",
     story: "렌즈는 일식, 눈동자, 찻잔, 레코드판과 같은 자리에서 맞물립니다. 15프레임 컷으로 시작해 연타에서 2프레임까지 짧아지고, 한 박 무음 뒤 제품이 드러납니다. 이미지는 따로 만들고 컷 편집, 박자, 음악, 자막은 코드로 했습니다.",
@@ -201,7 +203,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "tok", title: "버블 팝", subject: "가상의 탄산음료 TOK 라임", skills: ["타이포", "박자 연출"], kind: "광고", seconds: 16, method: "캔버스 2D",
+    slug: "tok", title: "버블 팝", subject: "가상의 탄산음료 TOK 라임", effect: "거품이 부풀었다가 톡 터지며 장면을 바꾼다", skills: ["타이포", "박자 연출"], kind: "광고", seconds: 16, method: "캔버스 2D",
     tags: ["점 하나", "강조색 하나", "빌드업"],
     summary: "거품 하나가 지루한 오후를 터뜨리는 가상의 탄산음료 광고.",
     story: "흰 점은 탄산 거품, 형광 라임은 맛입니다. 거품이 회색 글자를 점점 빠르게 터뜨리고, 박자마다 낱말이 나온 뒤 반 박 무음을 지나 로고가 터집니다. TOK는 이 영상을 위해 지은 가상의 브랜드입니다.",
@@ -212,7 +214,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "hush", title: "모래 그림", subject: "가상의 이어폰 HUSH 3편", skills: ["입자", "전환·매치 컷"], kind: "광고", seconds: 30, method: "입자 + 이미지 실루엣",
+    slug: "hush", title: "모래 그림", subject: "가상의 이어폰 HUSH 3편", effect: "모래알이 흩어졌다 모이며 다음 그림이 된다", skills: ["입자", "전환·매치 컷"], kind: "광고", seconds: 30, method: "입자 + 이미지 실루엣",
     tags: ["입자", "원테이크", "로파이"],
     summary: "모래 한 무더기가 끊기지 않고 다음 그림이 되는 가상의 이어폰 광고.",
     story: "모래가 쏟아져 도시가 되고, 소음의 모양이 되었다가 이어폰과 레코드판이 됩니다. 모래는 움직일 때만 보이고, 멈추면 선명한 그림으로 굳습니다. 실루엣 이미지는 따로 만들었고 HUSH는 가상의 브랜드입니다.",
@@ -223,7 +225,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "pung", title: "입자 폭죽", subject: "가상의 브랜드 후련 네온", skills: ["입자", "박자 연출", "빛과 색"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "pung", title: "입자 폭죽", subject: "가상의 브랜드 후련 네온", effect: "수많은 알갱이가 한 번에 폭죽처럼 터진다", skills: ["입자", "박자 연출", "빛과 색"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["입자 5,000개", "록 드럼", "네온"],
     summary: "꽉 막힌 길이 드럼 한 방에 뚫리는 가상의 광고.",
     story: "회색으로 막힌 길에 알약 하나가 들어가면 막힌 곳마다 형광색 폭죽이 터집니다. 회색 입자 5,000개가 덩어리, 분수, 캡슐, 폭죽, 로고로 끊김 없이 이어집니다. 후련은 가상의 브랜드이며 실제 제품이 아닙니다.",
@@ -234,7 +236,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "garden", title: "비주얼 메타포", subject: "가상의 브랜드 후련 빛의 정원", skills: ["빛과 색", "전환·매치 컷"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "garden", title: "비주얼 메타포", subject: "가상의 브랜드 후련 빛의 정원", effect: "말하려는 것을 닮은 다른 장면으로 보여 준다", skills: ["빛과 색", "전환·매치 컷"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["Visual Metaphor", "색 전환", "물결"],
     summary: "비주얼 메타포는 말하려는 것을 닮은 다른 장면으로 바꿔 보여 주는 기법입니다. 막힌 물길에 유리 캡슐이 닿으면 정원이 깨어납니다.",
     story: "같은 가상 브랜드를 전혀 다른 비유로 풀었습니다. 회색 돌에 막힌 물길이 에메랄드 물결로 번지고 새싹이 돋습니다. 음악도 낮은 단조에서 밝은 장조로 바뀝니다.",
@@ -245,7 +247,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "hanjul", title: "한 붓 그리기", subject: "생태 이야기 한 줄", skills: ["전환·매치 컷"], kind: "일러스트", seconds: 65, method: "캔버스 2D",
+    slug: "hanjul", title: "한 붓 그리기", subject: "생태 이야기 한 줄", effect: "선 하나가 끊기지 않고 모든 그림을 그린다", skills: ["전환·매치 컷"], kind: "일러스트", seconds: 65, method: "캔버스 2D",
     tags: ["한 붓 그리기", "자막", "느린 박자"],
     summary: "선 하나가 끊기지 않고 꽃, 벌, 나무, 강, 사람을 잇는 생태 이야기.",
     story: "종이 위에 선 하나가 이어지며 꽃, 벌, 나무, 강, 바다, 비, 아이를 차례로 그립니다. 길이 선을 끊었다가 다시 이어지는 과정을 1초에 한 박인 느린 박자로 보여 줍니다.",
@@ -256,7 +258,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "intro24", title: "뷰파인더 인트로", subject: "Shiny Peace 채널 인트로", skills: ["타이포", "박자 연출"], kind: "로고·오프닝", seconds: 15, method: "캔버스 2D",
+    slug: "intro24", title: "뷰파인더 인트로", subject: "Shiny Peace 채널 인트로", effect: "카메라 뷰파인더 화면으로 시작을 알린다", skills: ["타이포", "박자 연출"], kind: "로고·오프닝", seconds: 15, method: "캔버스 2D",
     tags: ["타임코드", "큰 숫자", "글자 조립"],
     summary: "24 FRAMES PER SECOND. 필름 화면처럼 꾸민 채널 인트로.",
     story: "녹화 표시와 타임코드가 도는 화면 위에 큰 숫자와 낱말이 박자마다 나오고, 흩어진 글자가 모여 채널 이름이 됩니다.",
@@ -267,7 +269,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "tok-grapefruit", title: "컬러 베리에이션", subject: "가상의 탄산음료 TOK 자몽", skills: ["타이포", "빛과 색"], kind: "광고", seconds: 16, method: "캔버스 2D",
+    slug: "tok-grapefruit", title: "컬러 베리에이션", subject: "가상의 탄산음료 TOK 자몽", effect: "구조는 그대로 두고 색만 바꿔 새 편을 만든다", skills: ["타이포", "빛과 색"], kind: "광고", seconds: 16, method: "캔버스 2D",
     tags: ["Color Variation", "시리즈", "버블 팝"],
     summary: "컬러 베리에이션은 구조와 박자는 그대로 두고 색을 바꿔 다른 편을 만드는 기법입니다. 라임 편의 맛을 자몽으로 바꾸고 분홍에 새 뜻을 주었습니다.",
     story: "버블 팝의 자몽 버전입니다. 색만 바꾸지 않고 맛을 바꿨습니다. 분홍은 자몽 과육이고 낱말도 새콤하게, 쌉싸름하게로 달라집니다. 음악은 같은 곡을 써서 한 브랜드의 맛 시리즈로 들립니다.",
@@ -278,7 +280,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "tok2", title: "입자 폭발 로고", subject: "가상의 탄산음료 TOK 2편", skills: ["입자", "카메라 무빙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "tok2", title: "입자 폭발 로고", subject: "가상의 탄산음료 TOK 2편", effect: "흩어진 알갱이가 터졌다가 모여 로고가 된다", skills: ["입자", "카메라 무빙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["Particle Burst", "네온", "두 번의 드롭"],
     summary: "입자 폭발 로고는 흩어진 알갱이가 터졌다가 다시 모여 로고가 되는 기법입니다. 캔 속에 갇힌 답답함이 폭죽처럼 터져 네온 로고가 됩니다.",
     story: "입자는 답답함이고 캔은 가슴입니다. 입자가 캔을 채웠다가 공으로 뭉치고, 드롭에서 폭죽처럼 터진 불꽃이 모여 네온 로고가 됩니다. 카메라는 빌드업에서 다가가고 드롭에서 튕겨 나옵니다.",
@@ -289,7 +291,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "hush1", title: "라인 모핑", subject: "가상의 이어폰 HUSH 1편", skills: ["타이포", "입자"], kind: "광고", seconds: 16, method: "캔버스 2D",
+    slug: "hush1", title: "라인 모핑", subject: "가상의 이어폰 HUSH 1편", effect: "선 하나가 모양을 바꾸며 뜻을 전한다", skills: ["타이포", "입자"], kind: "광고", seconds: 16, method: "캔버스 2D",
     tags: ["Line Morphing", "사운드 웨이브", "타이포 스윕"],
     summary: "라인 모핑은 선 하나가 끊기지 않고 모양을 바꾸며 뜻을 전하는 기법입니다. 들쭉날쭉한 선이 평평해지고, 주황 음악 파형이 됩니다.",
     story: "선 하나가 이야기를 끕니다. 들쭉날쭉한 선은 소음, 평평한 선은 고요, 주황 선은 내가 고른 음악입니다. 의성어 다섯 줄이 엇갈려 흐르다가 가운데 줄의 한 낱말만 멈춥니다.",
@@ -301,7 +303,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "hush2", title: "오디오 스펙트럼", subject: "가상의 이어폰 HUSH 2편", skills: ["입자", "박자 연출"], kind: "광고", seconds: 20, method: "입자 + 이미지 실루엣",
+    slug: "hush2", title: "오디오 스펙트럼", subject: "가상의 이어폰 HUSH 2편", effect: "막대가 음악 소리의 크기에 맞춰 뛴다", skills: ["입자", "박자 연출"], kind: "광고", seconds: 20, method: "입자 + 이미지 실루엣",
     tags: ["원형 스펙트럼", "입자 모프", "로파이"],
     summary: "레코드판 둘레의 막대가 실제 음악 소리에 맞춰 뜁니다.",
     story: "회색 입자가 자동차, 전화기, 사람들, 공사 모양을 차례로 만들다가 가루가 되어 바닥에 쌓이고 재생 막대가 됩니다. 레코드판 둘레의 막대 64개는 실제 음악의 주파수를 읽어 움직입니다. 실루엣 이미지는 따로 만들었습니다.",
@@ -312,7 +314,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "pop", title: "스쿼시 앤 스트레치", subject: "가상의 브랜드 후련 하이퍼 팝", skills: ["애니메이션 원칙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "pop", title: "스쿼시 앤 스트레치", subject: "가상의 브랜드 후련 하이퍼 팝", effect: "떨어질 때 늘어나고 닿을 때 눌려 탱탱해 보인다", skills: ["애니메이션 원칙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["스쿼시", "예비 동작", "오버랩"],
     summary: "떨어질 땐 늘어나고 닿을 땐 눌립니다. 원칙을 일부러 보이게 넣은 광고.",
     story: "드럼에 맞춰 돌이 떨어져 물길을 막고, 유리 캡슐이 늘어나며 떨어져 눌리듯 닿는 순간 물이 쏟아집니다. 막혔던 자리마다 꽃이 피었다 터집니다. 색은 코랄핑크와 터코이즈 두 가지만 썼습니다.",
@@ -323,7 +325,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "knot", title: "애니메이션 원칙 10가지", subject: "가상의 브랜드 후련 매듭", skills: ["애니메이션 원칙", "전환·매치 컷"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "knot", title: "애니메이션 원칙 10가지", subject: "가상의 브랜드 후련 매듭", effect: "움직임을 살아 있게 하는 원칙 열 가지를 쓴다", skills: ["애니메이션 원칙", "전환·매치 컷"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["아크", "팔로스루", "매치 컷"],
     summary: "꽉 꼬인 매듭이 탁 풀려 일직선이 됩니다. 원칙 열 가지를 한 편에.",
     story: "캡슐은 포물선으로 날아와 꽂히고, 매듭은 가운데가 먼저 펴지고 양 끝이 늦게 따라옵니다. 매듭은 점으로, 점은 파란 원으로, 직선은 수평선으로 컷 없이 이어집니다. 색은 코발트 블루와 피치 두 가지입니다.",
@@ -334,7 +336,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "boom", title: "캐릭터 애니메이션", subject: "가상의 브랜드 후련 알약 친구들", skills: ["애니메이션 원칙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
+    slug: "boom", title: "캐릭터 애니메이션", subject: "가상의 브랜드 후련 알약 친구들", effect: "물건에 표정과 몸짓을 주어 연기하게 한다", skills: ["애니메이션 원칙", "박자 연출"], kind: "광고", seconds: 30, method: "캔버스 2D",
     tags: ["캐릭터", "소리가 이야기", "색 전환"],
     summary: "알약 친구 다섯이 꿀꺽 한 번에 드럼 세트가 됩니다.",
     story: "소리가 이야기를 끌고 갑니다. 묵직한 금관, 꿀꺽, 한 박 쉼, 드럼, 하이햇 순서입니다. 잿빛 무대에서 서로 쳐다보던 친구들이 드럼이 터지는 순간 하늘색 세상으로 나옵니다.",
@@ -345,7 +347,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "duckling", title: "클레이 3D", subject: "미운 아기 오리", skills: ["3D", "빛과 색"], kind: "일러스트", seconds: 24, method: "three.js",
+    slug: "duckling", title: "클레이 3D", subject: "미운 아기 오리", effect: "점토로 빚은 듯한 입체 인형이 움직인다", skills: ["3D", "빛과 색"], kind: "일러스트", seconds: 24, method: "three.js",
     tags: ["점토 질감", "24프레임", "계절"],
     summary: "점토로 빚은 듯한 3D로 그린 미운 아기 오리.",
     story: "회색 아기 오리가 겨울을 지나 봄에 백조가 됩니다. 손자국이 남은 점토 질감과 초당 24장의 끊기는 움직임으로 스톱 모션처럼 보이게 했습니다. 계절이 바뀌며 색의 채도도 함께 변합니다.",
@@ -360,7 +362,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "climate", title: "데이터 타이포", subject: "기후 오프닝 1.5°C", skills: ["타이포", "UI·데이터"], kind: "타이포", seconds: 20, method: "캔버스 2D",
+    slug: "climate", title: "데이터 타이포", subject: "기후 오프닝 1.5°C", effect: "숫자와 글자가 그래프로 바뀌며 이야기한다", skills: ["타이포", "UI·데이터"], kind: "타이포", seconds: 20, method: "캔버스 2D",
     tags: ["그래프", "글리치", "점 하나"],
     summary: "점 하나가 지구가 되고, 기온 그래프가 되고, 경고가 됩니다.",
     story: "점 하나가 궤도를 돌다가 카메라가 그 속으로 들어가면 세계와 기온 곡선이 나옵니다. 글리치 띠와 온도계, 쏟아지는 속보 알림을 지나 한 문장으로 모입니다.",
@@ -371,7 +373,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "morph", title: "UI 모프", subject: "Shiny Peace 루프", skills: ["전환·매치 컷", "애니메이션 원칙", "UI·데이터"], kind: "제품·설명", seconds: 15, method: "DOM + 스프링",
+    slug: "morph", title: "UI 모프", subject: "Shiny Peace 루프", effect: "도형 하나가 끊기지 않고 다른 모양으로 변한다", skills: ["전환·매치 컷", "애니메이션 원칙", "UI·데이터"], kind: "제품·설명", seconds: 15, method: "DOM + 스프링",
     tags: ["모프", "스프링", "루프"],
     summary: "도형 하나가 끊기지 않고 아홉 가지 화면 요소로 변하는 루프.",
     story: "뷰파인더, 슬레이트, 타임라인, 다이얼, 파형, 자막, 렌더 막대, 재생 버튼, 로고 순서로 한 도형이 계속 변합니다. 마지막이 처음과 같아 끝없이 반복됩니다.",
@@ -383,7 +385,7 @@ export const MOTION_WORKS: MotionWork[] = [
     variants: [{ label: "정사각 1:1", file: "morph", ratio: "1:1", poster: "morph-poster" }],
   },
   {
-    slug: "reel-vertical", title: "세로 쇼릴", subject: "Shiny Peace 릴스", skills: ["타이포", "박자 연출", "전환·매치 컷"], kind: "타이포", seconds: 12, method: "DOM",
+    slug: "reel-vertical", title: "세로 쇼릴", subject: "Shiny Peace 릴스", effect: "여러 장면을 세로 화면에 빠르게 이어 보여 준다", skills: ["타이포", "박자 연출", "전환·매치 컷"], kind: "타이포", seconds: 12, method: "DOM",
     tags: ["9:16", "스트로브", "휩 팬"],
     summary: "세로 화면에 맞춰 만든 12초 쇼릴.",
     story: "박자마다 낱말이 하나씩 꽂히고, 3D 고리가 연타에 맞춰 점점 빨리 돕니다. 한 박 무음 뒤 드롭에서 휩 팬으로 낱말이 바뀌고 흩어진 글자가 모여 로고가 됩니다.",
@@ -395,7 +397,7 @@ export const MOTION_WORKS: MotionWork[] = [
     variants: [{ label: "세로 9:16", file: "reel-vertical", ratio: "9:16", poster: "reel-vertical-poster" }],
   },
   {
-    slug: "liquid", title: "리퀴드 전환", subject: "흘러서 넘어간다", skills: ["전환·매치 컷", "빛과 색", "박자 연출"], kind: "일러스트", seconds: 20, method: "캔버스 2D",
+    slug: "liquid", title: "리퀴드 전환", subject: "흘러서 넘어간다", effect: "물방울이 화면을 덮으며 다음 장면으로 넘긴다", skills: ["전환·매치 컷", "빛과 색", "박자 연출"], kind: "일러스트", seconds: 20, method: "캔버스 2D",
     tags: ["메타볼", "와이프", "역광"],
     summary: "물방울이 합쳐지고 흘러내리며 장면을 덮어 다음 장면으로 넘기는 다섯 가지 전환.",
     story: "방울이 서로 끌려 합쳐지고, 위에서 흘러내린 액체가 화면을 덮고, 아래에서 차오르고, 가운데가 갈라지고, 한 방울이 떨어져 번집니다. 장면마다 전환 이름이 왼쪽 아래에 붙습니다. 빌드업에서는 연타마다 구슬이 실을 타고 내려와 방울을 키우고, 한 박 무음에 실이 끊어진 뒤 드롭에서 방울이 떨어집니다.",
@@ -406,7 +408,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "glitch", title: "글리치·RGB 분리", subject: "신호와 잡음", skills: ["타이포", "빛과 색", "박자 연출"], kind: "타이포", seconds: 19, method: "캔버스 2D",
+    slug: "glitch", title: "글리치·RGB 분리", subject: "신호와 잡음", effect: "색이 어긋나고 화면이 깨지는 전파 장애 효과", skills: ["타이포", "빛과 색", "박자 연출"], kind: "타이포", seconds: 19, method: "캔버스 2D",
     tags: ["RGB 분리", "글리치", "인서트 컷", "번쩍임 주의"],
     summary: "깨끗한 낱말 \"신호\"가 박자를 따라 깨지다가 드롭에서 \"잡음\"이 됩니다. 빠르게 번쩍이는 화면이 있습니다.",
     story: "고요한 화면에 \"신호\" 두 글자가 서 있고, 박자마다 빨강·초록·파랑이 조금씩 어긋납니다. 글자 일부를 크게 잡는 인서트 컷이 끼어들고, 연타가 빨라질수록 화면이 조각나 밀립니다. 한 박 무음에는 평평한 선 하나만 남고, 드롭에서 세 색이 갈라진 \"잡음\"이 터집니다. 마지막에 세 색이 다시 모여 \"신호\"로 돌아옵니다.",
@@ -417,7 +419,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "chart-race", title: "바 차트 레이스", subject: "우리 동네 빵집 하루 판매량", skills: ["UI·데이터", "박자 연출", "카메라 무빙"], kind: "제품·설명", seconds: 20, method: "캔버스 2D",
+    slug: "chart-race", title: "바 차트 레이스", subject: "우리 동네 빵집 하루 판매량", effect: "막대그래프의 순위가 시간에 따라 뒤바뀐다", skills: ["UI·데이터", "박자 연출", "카메라 무빙"], kind: "제품·설명", seconds: 20, method: "캔버스 2D",
     tags: ["순위 교체", "펀치 인", "지어낸 숫자"],
     summary: "여덟 가지 빵의 하루 판매량이 박자에 맞춰 엎치락뒤치락하는 순위 그래프. 숫자는 지어낸 것입니다.",
     story: "아침 여섯 시부터 밤 열 시까지 빵 여덟 가지의 누적 판매량이 자랍니다. 순위는 박자 위에서만 바뀌고, 1위가 바뀔 때만 화면이 살짝 다가갑니다. 마감 한 시간 전, 소금빵과 단팥빵이 200개로 동점이 되는 순간이 한 박 무음입니다. 드롭에서 단팥빵이 262개로 1위를 차지하고 시상대가 올라옵니다.",
@@ -428,7 +430,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "split-screen", title: "스플릿 스크린", subject: "한 장면, 열여섯 칸", skills: ["전환·매치 컷", "카메라 무빙", "박자 연출"], kind: "일러스트", seconds: 19, method: "캔버스 2D",
+    slug: "split-screen", title: "스플릿 스크린", subject: "한 장면, 열여섯 칸", effect: "화면을 여러 칸으로 나눠 동시에 보여 준다", skills: ["전환·매치 컷", "카메라 무빙", "박자 연출"], kind: "일러스트", seconds: 19, method: "캔버스 2D",
     tags: ["분할 화면", "모자이크", "매치 컷"],
     summary: "공 하나가 튀는 장면을 2칸에서 16칸까지 나눠 여러 카메라로 동시에 보여 줍니다.",
     story: "튀는 공 하나를 와이드 숏과 클로즈업 두 칸으로 시작합니다. 박자마다 칸이 3, 4, 9, 16개로 늘고, 칸마다 화각과 시간이 조금씩 다릅니다. 열여섯 칸이 하나의 큰 그림으로 이어지는 순간이 매치 컷입니다. 한 박 무음에 전부 꺼졌다가 드롭에서 큰 한 장면으로 열리고, 사선과 세로 칸으로 다시 갈라집니다.",
@@ -439,7 +441,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "parallax", title: "2.5D 패럴랙스", subject: "노을 숲길", skills: ["카메라 무빙", "빛과 색", "애니메이션 원칙"], kind: "공간·카메라", seconds: 23, method: "캔버스 2D",
+    slug: "parallax", title: "2.5D 패럴랙스", subject: "노을 숲길", effect: "앞과 뒤가 다른 속도로 움직여 깊이가 생긴다", skills: ["카메라 무빙", "빛과 색", "애니메이션 원칙"], kind: "공간·카메라", seconds: 23, method: "캔버스 2D",
     tags: ["레이어", "랙 포커스", "골든아워", "역광"],
     summary: "납작한 그림 여덟 장을 깊이 순서로 겹쳐, 카메라가 움직이면 공간처럼 보이게 합니다.",
     story: "해 질 녘 숲길을 역광으로 잡습니다. 흐릿하던 앞 풀에서 먼 숲으로 초점이 옮겨 가고, 카메라가 옆으로 움직이면 가까운 나무는 빨리, 먼 산은 느리게 지나갑니다. 중간에 그림을 여덟 장으로 펼쳐 구조를 보여 주고 다시 합칩니다. 한 박 무음에 꽃잎 하나가 멈췄다가, 드롭에서 숲을 빠져나와 넓은 들판이 열립니다.",
@@ -450,7 +452,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "map-route", title: "지도 경로 애니메이션", subject: "초록고래섬 23.6km", skills: ["UI·데이터", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
+    slug: "map-route", title: "지도 경로 애니메이션", subject: "초록고래섬 23.6km", effect: "지도 위에 길이 그려지고 카메라가 따라간다", skills: ["UI·데이터", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "캔버스 2D",
     tags: ["경로 선", "따라가는 카메라", "지어낸 섬"],
     summary: "지어낸 섬의 지도 위로 길이 그려지고, 카메라가 그 끝을 따라갑니다.",
     story: "고래꼬리 항구에서 첫별 봉우리까지 23.6km의 길이 빨간 선으로 그려집니다. 돌담 마을, 솔바람 숲, 거울 호수, 바람 고개에 닿을 때마다 박자에 맞춰 핀이 꽂히고 걸은 거리가 올라갑니다. 빌드업에서는 선이 연타마다 끊어 나아가고, 드롭에서 마지막 구간을 한 박에 달려 봉우리에 도착합니다. 지도가 기울어 돌다가 섬 전체가 한눈에 들어옵니다.",
@@ -461,7 +463,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "pixel-voxel", title: "픽셀에서 복셀로", subject: "픽셀이 일어섰다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "일러스트", seconds: 18, method: "캔버스 2D",
+    slug: "pixel-voxel", title: "픽셀에서 복셀로", subject: "픽셀이 일어섰다", effect: "납작한 점 그림이 돌아서면 입체 블록이 된다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "일러스트", seconds: 18, method: "캔버스 2D",
     tags: ["픽셀 아트", "복셀", "디더링", "아크 숏"],
     summary: "납작한 픽셀 달팽이가, 카메라가 돌아가는 순간 복셀 입체로 드러납니다.",
     story: "달밤의 2D 픽셀 화면에서 등에 새싹이 난 달팽이가 걷습니다. 마디 선에서 카메라가 크게 돌아가면 옆면과 그림자가 있는 복셀 입체였다는 것이 드러납니다. 픽셀 파도가 지나가고 색이 한 묶음씩 바뀌며 밤이 새벽이 됩니다. 한 박 무음에 달팽이가 공중에서 납작한 그림으로 멈췄다가, 드롭에서 흩어진 뒤 더 큰 모습으로 한 층씩 다시 쌓입니다.",
@@ -472,7 +474,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "chronicle", title: "입자 연대기", subject: "한 알의 이야기", skills: ["입자", "전환·매치 컷", "박자 연출"], kind: "일러스트", seconds: 29, method: "캔버스 2D",
+    slug: "chronicle", title: "입자 연대기", subject: "한 알의 이야기", effect: "알갱이가 그림에서 그림으로 옮겨 가며 이야기한다", skills: ["입자", "전환·매치 컷", "박자 연출"], kind: "일러스트", seconds: 29, method: "캔버스 2D",
     tags: ["입자 모핑", "원테이크", "타자 자막"],
     summary: "알갱이 만여 개가 컷 없이 그림에서 그림으로 옮겨 가며 씨앗의 한살이를 들려줍니다.",
     story: "따뜻한 종이 위에서 고운 알갱이들이 씨앗, 뿌리, 새싹, 나무를 차례로 만듭니다. 그림은 마디 선에서 완성되고, 옆에는 짧은 문장이 한 글자씩 찍힙니다. 큰 바람이 불어 알갱이가 소용돌이로 휘말렸다가 한 박 멈추고, 드롭에서 터지며 숲이 됩니다. 나무 한 그루는 종이가 되고, 그 종이 위에 누군가 다시 씨앗을 그립니다. 마지막에는 알갱이가 모여 제목이 됩니다.",
@@ -483,7 +485,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "receipt", title: "영수증 출력", subject: "오늘 하루 영수증", skills: ["타이포", "박자 연출", "3D"], kind: "일러스트", seconds: 18, method: "three.js",
+    slug: "receipt", title: "영수증 출력", subject: "오늘 하루 영수증", effect: "영수증이 한 줄씩 찍혀 나오며 내용을 말한다", skills: ["타이포", "박자 연출", "3D"], kind: "일러스트", seconds: 18, method: "three.js",
     tags: ["줄 단위 인쇄", "인서트 컷", "얕은 심도"],
     summary: "박자마다 한 줄씩 밀려 나와 찍히는 하루의 영수증. 드롭에 뜯겨 반듯하게 놓입니다.",
     story: "프린터에서 종이가 박자에 맞춰 한 줄씩 올라오고, 주황색 인쇄 머리가 지나가며 늦잠, 한숨, 커피 같은 하루의 품목이 찍힙니다. 금액을 크게 잡는 인서트 컷이 한 번 끼어듭니다. 빌드업에서는 한 박에 두 줄, 네 줄로 쏟아져 종이가 뒤로 넘어가 쌓이고, 한 박 무음에 프린터가 멈춥니다. 드롭에 뜯긴 종이가 바닥에 놓여 전체가 읽히고, \"참 잘했어요\" 도장이 찍힙니다.",
@@ -494,7 +496,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "soft-sheet", title: "소프트 바디 UI", subject: "말랑한 화면", skills: ["3D", "UI·데이터", "카메라 무빙"], kind: "제품·설명", seconds: 19, method: "three.js",
+    slug: "soft-sheet", title: "소프트 바디 UI", subject: "말랑한 화면", effect: "앱 화면이 말랑한 판처럼 휘고 출렁인다", skills: ["3D", "UI·데이터", "카메라 무빙"], kind: "제품·설명", seconds: 19, method: "three.js",
     tags: ["Soft Body", "휘는 판", "지어낸 앱"],
     summary: "소프트 바디 UI는 앱 화면을 말랑한 판에 입혀 휘고 출렁이게 보여 주는 기법입니다. 지어낸 화분 나눔 앱의 화면이 넘어가고 물결치다가, 드롭에 반듯한 정면이 됩니다.",
     story: "세로로 긴 앱 화면을 얇은 3D 판에 입혔습니다. 판은 서 있다가 카메라 쪽으로 미끄러지고, 뒤로 넘어가 바닥에서 물결치고, 공중으로 떠올라 말린 채 멈춥니다. 가까운 끝에서 먼 끝으로 초점이 옮겨 갑니다. 드롭에 팽팽하게 펴져 정면이 되면 화면이 천천히 스크롤되고, 하트와 단추가 박자에 맞춰 바뀝니다.",
@@ -505,7 +507,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "line-boil", title: "선 떨림 애니메이션", subject: "선이 살아 있다", skills: ["애니메이션 원칙", "박자 연출", "빛과 색"], kind: "일러스트", seconds: 22, method: "캔버스 2D",
+    slug: "line-boil", title: "선 떨림 애니메이션", subject: "선이 살아 있다", effect: "가만히 있어도 손그림 선이 살아서 떨린다", skills: ["애니메이션 원칙", "박자 연출", "빛과 색"], kind: "일러스트", seconds: 22, method: "캔버스 2D",
     tags: ["2프레임 작화", "걷기 사이클", "노을 역광"],
     summary: "먹선으로 그린 새가 걷고 달리다 노을 속으로 날아오릅니다. 가만히 있어도 선이 떨리는 손그림 애니메이션입니다.",
     story: "다리가 긴 흰 물새 한 마리가 종이 위를 걷고, 뛰고, 달립니다. 그림을 2프레임마다 새로 그려서 가만히 있어도 선이 떨립니다. \"멈춘 선\"과 \"떨리는 선\"을 나란히 놓은 인서트 컷이 차이를 보여 줍니다. 음악이 멈추는 한 박에는 선도 함께 멈추고, 드롭에 노을 하늘이 펼쳐지며 새가 새 떼와 함께 날아오릅니다.",
@@ -516,7 +518,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "cutout", title: "종이 컷아웃", subject: "오려서 붙였다", skills: ["애니메이션 원칙", "카메라 무빙", "박자 연출"], kind: "일러스트", seconds: 22, method: "캔버스 2D",
+    slug: "cutout", title: "종이 컷아웃", subject: "오려서 붙였다", effect: "오려 붙인 색종이가 인형극처럼 움직인다", skills: ["애니메이션 원칙", "카메라 무빙", "박자 연출"], kind: "일러스트", seconds: 22, method: "캔버스 2D",
     tags: ["스톱 모션", "할핀 관절", "팝업북"],
     summary: "색종이를 오려 만든 여우가 종이배와 자전거를 타고 달까지 가는 종이 극장입니다.",
     story: "책상 위에 색종이로 만든 작은 극장이 열립니다. 위에서 내려다본 작업대에서 조각이 모여 여우가 되고, 여우는 종이배를 타고 강을 지나갑니다. 연타에 맞춰 다리가 한 조각씩 놓이고, 한 박 무음 뒤 드롭에 다음 장이 팝업북처럼 일어서며 밤이 됩니다. 여우는 자전거로 다리를 건너 달 앞에 도착합니다.",
@@ -527,7 +529,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "assembly", title: "분해 조립도", subject: "순서대로, 딱 맞게", skills: ["UI·데이터", "박자 연출", "카메라 무빙"], kind: "제품·설명", seconds: 20, method: "캔버스 2D",
+    slug: "assembly", title: "분해 조립도", subject: "순서대로, 딱 맞게", effect: "부품이 하나씩 제자리에 끼워지며 완성된다", skills: ["UI·데이터", "박자 연출", "카메라 무빙"], kind: "제품·설명", seconds: 20, method: "캔버스 2D",
     tags: ["등각 투영", "돋보기 인서트", "지어낸 가구"],
     summary: "조립 설명서 한 장이 살아 움직여, 마지막 부품이 끼워지는 순간 등이 켜집니다.",
     story: "지어낸 책상등 겸 선반 \"모루\"의 부품이 점선 축 위에 떠 있다가 박자마다 하나씩 끼워집니다. 돋보기와 평면도 컷이 이음매와 잠금 방법을 보여 주고, 연타에 맞춰 나사 여덟 개를 조입니다. 한 박 무음 뒤 갓이 내려앉으면 등이 켜지고 종이가 남색 청사진으로 바뀝니다. 완성품은 한 번 풀렸다가 다시 조립됩니다.",
@@ -538,7 +540,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "neon", title: "네온 사인 점등", subject: "불이 켜진다", skills: ["빛과 색", "타이포", "박자 연출"], kind: "타이포", seconds: 20, method: "캔버스 2D",
+    slug: "neon", title: "네온 사인 점등", subject: "불이 켜진다", effect: "네온관에 하나씩 불이 들어오며 번쩍 켜진다", skills: ["빛과 색", "타이포", "박자 연출"], kind: "타이포", seconds: 20, method: "캔버스 2D",
     tags: ["유리관 글자", "젖은 바닥 반사", "지어낸 가게"],
     summary: "비 오는 밤, 꺼져 있던 야식집 간판에 박자마다 불이 들어오다가 한순간에 전부 켜집니다.",
     story: "지어낸 야식집 \"밤참\"의 유리관 간판에 가스가 달려가며 관이 하나씩 켜집니다. \"참\" 한 글자만 자꾸 켜지다 말고, 연타에 맞춰 테두리와 별과 작은 간판이 차례로 켜집니다. 한 박 동안 모두 꺼졌다가 드롭에서 한꺼번에 켜지며 젖은 바닥까지 색이 번집니다. 끝에는 같은 벽에서 제목이 네온으로 켜집니다.",
@@ -549,7 +551,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "type-mask", title: "타이포 마스크 전환", subject: "글자는 창문이다", skills: ["전환·매치 컷", "타이포", "카메라 무빙"], kind: "타이포", seconds: 21, method: "캔버스 2D",
+    slug: "type-mask", title: "타이포 마스크 전환", subject: "글자는 창문이다", effect: "글자 모양 구멍 속으로 다음 장면이 보인다", skills: ["전환·매치 컷", "타이포", "카메라 무빙"], kind: "타이포", seconds: 21, method: "캔버스 2D",
     tags: ["글자 창문", "구멍 통과", "사계절"],
     summary: "글자가 창문이 되어, 그 구멍을 지나 봄에서 겨울까지 들어갑니다.",
     story: "종이에 뚫린 '봄' 글자 안에서 벚꽃이 흔들리고, 카메라는 글자의 구멍을 지나 여름 바다로 들어갑니다. 가을 언덕과 겨울밤을 차례로 지나면 낱말 카드가 연타에 맞춰 불어나 창문 벽이 됩니다. 한 박 무음에는 작은 ㅇ 하나만 남고, 드롭에서 '사계절' 세 글자에 모든 계절이 모입니다. 끝 제목 안에서도 풍경은 계속 흐릅니다.",
@@ -560,7 +562,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "handwriting", title: "손글씨 써 내려가기", subject: "오늘도 수고했어", skills: ["타이포", "박자 연출", "카메라 무빙"], kind: "타이포", seconds: 21, method: "캔버스 2D",
+    slug: "handwriting", title: "손글씨 써 내려가기", subject: "오늘도 수고했어", effect: "펜이 지나간 자리에 글씨가 한 획씩 써진다", skills: ["타이포", "박자 연출", "카메라 무빙"], kind: "타이포", seconds: 21, method: "캔버스 2D",
     tags: ["획순대로", "젖은 잉크", "수채 번짐"],
     summary: "만년필이 \"오늘도 수고했어\"를 피아노 음에 맞춰 한 획씩 써 내려갑니다.",
     story: "줄 쳐진 종이 위에서 만년필이 한글을 획순대로 한 획씩 씁니다. 갓 그은 획은 젖어 윤이 나다가 천천히 마르고, 획마다 피아노 음이 하나씩 놓입니다. 한 박 무음에는 펜촉 끝의 잉크 방울이 떨립니다. 방울이 마침표로 떨어지면 수채 물감이 번지고 별과 잎과 밑줄이 그려집니다.",
@@ -571,7 +573,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "cutaway", title: "3D 단면", subject: "속이 궁금해", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "three.js",
+    slug: "cutaway", title: "3D 단면", subject: "속이 궁금해", effect: "물건을 칼로 자르듯 갈라 속을 보여 준다", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 20, method: "three.js",
     tags: ["진짜 단면", "돌리 줌", "노을 역광"],
     summary: "오르골을 식빵처럼 썰어 속을 봅니다. 가로로도 비스듬히도 잘리고, 마지막 단면은 제목의 ㅇ이 됩니다.",
     story: "노을을 등진 오르골의 태엽을 박마다 감으면 칼 면이 들어와 한 조각씩 썰어 냅니다. 연타에서는 가로, 비스듬히, 정면으로 자르는 방향이 바뀝니다. 한 박 무음에는 단면이 납작한 그림처럼 멈추고, 드롭에서 카메라가 돌며 입체가 드러납니다. 톱니와 원통이 돌고 새가 춤춘 뒤, 둥근 가로 단면이 제목 \"궁\"의 ㅇ이 됩니다.",
@@ -582,7 +584,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "museum-cut", title: "건축 단면", subject: "국립중앙박물관을 잘라 봤다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "C·파이썬 3D",
+    slug: "museum-cut", title: "건축 단면", subject: "국립중앙박물관을 잘라 봤다", effect: "건물을 갈라 층마다 안을 보여 준다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "C·파이썬 3D",
     tags: ["9:16", "층별 단면", "옆으로 훑기"],
     summary: "박물관 외벽이 갈라지고, 층마다 다른 전시실을 옆으로 훑어 봅니다.",
     story: "연못에 비친 박물관을 향해 다가가면 외벽이 갈라지며 속이 드러납니다. 둥근 중앙 홀을 지나 1·2·3층 전시실을 한 화면에서 옆으로 훑고, 달항아리와 금관, 사유의 방, 대동여지도를 차례로 만납니다. 끝에는 경천사지 십층석탑을 올려다보고, 다시 바깥으로 나와 관람객 수로 마무리합니다. 석탑 기단에는 삼장법사와 손오공 일행이 새겨져 있습니다. 박물관에 가면 찾아보세요. 공개 자료를 바탕으로 다시 구성한 화면이며, 유물은 실제보다 크게 표현했습니다.",
@@ -597,7 +599,7 @@ export const MOTION_WORKS: MotionWork[] = [
     prompt: "첨부한 사진의 구도와 색을 참고해 [첨성대]를 3D로 만들고, 빨간 선이 내려와 반으로 자르면 내부가 드러나는 20초 세로 영상(1080×1920, 30fps)을 만들어 줘.\n\n영상 생성 AI를 쓰지 말고 코드로 렌더링해 줘. 카메라는 멀리서 빠르게 다가가다 멈추고, 1초 정적 뒤에 자른 다음, 내부를 훑고 처음 위치로 돌아가 반복 재생되게 해 줘.\n\n화면에 넣을 수치는 공식 자료로 확인하고, 소리도 장면에 맞춰 직접 합성해 줘. 장면 표를 먼저 보여 주고, 내가 \"진행\"이라고 하면 만들어 줘.",
   },
   {
-    slug: "bae", title: "말놀이 매치 컷", subject: "배가 배가 됐다", skills: ["전환·매치 컷", "3D", "카메라 무빙"], kind: "공간·카메라", seconds: 20, method: "three.js",
+    slug: "bae", title: "말놀이 매치 컷", subject: "배가 배가 됐다", effect: "소리가 같은 낱말의 뜻이 컷으로 바뀐다", skills: ["전환·매치 컷", "3D", "카메라 무빙"], kind: "공간·카메라", seconds: 20, method: "three.js",
     tags: ["말놀이", "빨간 선", "노을 바다"],
     summary: "먹는 배를 반으로 가르자 타는 배가 되고, 물에 비쳐 두 배가 됩니다.",
     story: "물방울 맺힌 배 앞에 \"배\" 한 글자가 서 있습니다. 빨간 선이 꼭지 위에서 한 박 멈췄다가 떨어지면 배가 갈라지고 밝은 배경이 열립니다. 누운 반쪽은 같은 윤곽 그대로 노을 바다의 돛단배가 되고, 빨간 선은 돛대로 남습니다. 잔잔한 물에 배가 비쳐 둘이 되면 선이 ×로 접혀 \"배×2\"가 됩니다. 끝에는 ×가 한 줄로 펴지며 세 가지 뜻이 한 문장으로 모입니다.",
@@ -609,7 +611,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "nun", title: "눈동자 매치 컷", subject: "눈 속에서 눈이 눈을 떴다", skills: ["전환·매치 컷", "3D", "카메라 무빙"], kind: "공간·카메라", seconds: 20, method: "three.js",
+    slug: "nun", title: "눈동자 매치 컷", subject: "눈 속에서 눈이 눈을 떴다", effect: "눈동자 속으로 들어가면 다른 장면이 나온다", skills: ["전환·매치 컷", "3D", "카메라 무빙"], kind: "공간·카메라", seconds: 20, method: "three.js",
     tags: ["말놀이", "동그라미", "겨울 아침"],
     summary: "내리는 눈이 보는 눈의 홍채가 되고, 그 눈동자 속 설원에서 싹눈이 눈을 뜹니다.",
     story: "푸른 어스름 속에서 여섯 갈래 눈송이가 천천히 돕니다. 얼음 알갱이가 눈송이 둘레에 둥글게 모이고 한 박 멈추면, 같은 자리에 커다란 눈동자가 나타납니다. 눈동자에 비친 설원으로 들어가 한 번 깜빡이면 해가 떠 있습니다. 가지 끝 싹눈이 쌓인 눈을 털고 눈꺼풀처럼 벌어져 연두 잎을 내밀고, 끝에는 세 가지 뜻이 한 문장으로 모입니다.",
@@ -621,7 +623,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "seom", title: "3D 디오라마 항해", subject: "바다에 길이 났다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 24, method: "three.js",
+    slug: "seom", title: "3D 디오라마 항해", subject: "바다에 길이 났다", effect: "작은 모형 세계를 카메라가 배를 따라 돈다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 24, method: "three.js",
     tags: ["노을 바다", "섬", "빨간 항로"],
     summary: "돛단배가 노을 바다의 섬들을 돌아보고, 하늘에서 빨간 항로가 섬을 하나로 잇습니다.",
     story: "노을 바다에 \"바다에 길이 났다.\"가 서 있고 돛단배 한 척이 떠납니다. 배는 등대, 관람차, 천문대, 풍차가 있는 섬을 차례로 지납니다. 난파선 앞에서는 음악이 한 박 멈춥니다. 옥수수섬에 편지병이 닿으면 싹이 자라고, 카메라가 하늘로 올라가면 빨간 항로가 섬을 모두 잇습니다. 배도 섬도 모델 파일 없이 코드로 만들었습니다.",
@@ -633,7 +635,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "gil", title: "3D 캐릭터 산책", subject: "눈밭에 길이 났다", skills: ["3D", "애니메이션 원칙", "카메라 무빙"], kind: "공간·카메라", seconds: 24, method: "three.js",
+    slug: "gil", title: "3D 캐릭터 산책", subject: "눈밭에 길이 났다", effect: "걸어가는 캐릭터를 카메라가 따라간다", skills: ["3D", "애니메이션 원칙", "카메라 무빙"], kind: "공간·카메라", seconds: 24, method: "three.js",
     tags: ["눈밭", "발자국", "옥수수 친구"],
     summary: "옥수수 친구가 눈밭을 걸으며 남긴 발자국이 하늘에서 보면 길이 되어 있습니다.",
     story: "분홍빛 눈밭에서 옥수수 친구가 손을 흔들고 걷기 시작합니다. 장화와 발자국, 날리는 목도리를 지나 오두막, 얼음판, 천문대, 풍차에 들릅니다. 녹은 눈사람 앞에서는 고개를 숙이고 음악도 한 박 멈춥니다. 우체통에 편지를 부치면 싹이 자라고, 하늘로 올라가면 발자국이 모든 곳을 잇는 길이 됩니다. 「바다에 길이 났다」의 겨울 짝입니다.",
@@ -645,7 +647,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "bam", title: "3D 별자리 잇기", subject: "밤하늘에 길이 났다", skills: ["3D", "전환·매치 컷", "빛과 색"], kind: "공간·카메라", seconds: 24, method: "three.js",
+    slug: "bam", title: "3D 별자리 잇기", subject: "밤하늘에 길이 났다", effect: "별과 별을 선으로 이으면 길이 나타난다", skills: ["3D", "전환·매치 컷", "빛과 색"], kind: "공간·카메라", seconds: 24, method: "three.js",
     tags: ["북두칠성", "별의 궤적", "빨간 등불"],
     summary: "길을 잃은 아이가 북두칠성을 이어 북극성을 찾고, 별빛을 따라 집으로 갑니다.",
     story: "빨간 등불을 든 아이가 안개 낀 갈림길에서 멈춥니다. 하늘을 가리키자 빨간 선이 별 일곱 개를 차례로 잇고, 별자리는 물이 담긴 국자가 됩니다. 음악이 한 박 멈추면 국자 끝 두 별만 남습니다. 두 별에서 뻗은 선이 북극성에 닿자 별들이 그 둘레를 돌고, 땅에는 집으로 가는 길이 드러납니다. 북두칠성과 북극성은 실제 별 좌표로 놓았습니다.",
@@ -657,7 +659,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "glass", title: "유리 굴절", subject: "유리 너머", skills: ["빛과 색", "타이포", "전환·매치 컷"], kind: "타이포", seconds: 20, method: "WebGL 셰이더",
+    slug: "glass", title: "유리 굴절", subject: "유리 너머", effect: "유리 너머의 글자가 휘고 커져 보인다", skills: ["빛과 색", "타이포", "전환·매치 컷"], kind: "타이포", seconds: 20, method: "WebGL 셰이더",
     tags: ["Glass Refraction", "볼록 렌즈", "무지갯빛 테두리"],
     summary: "유리 굴절은 투명한 유리 너머로 뒤의 글자가 휘고 커져 보이게 하는 기법입니다. 유리 방울이 제목 위를 지나고, 끝에는 볼록 렌즈가 뒤집힌 글자를 바로 읽어 줍니다.",
     story: "골든아워 빛이 드는 벽에 제목이 서 있고, 유리 방울이 그 위를 지나며 모양을 바꿉니다. 가운데로는 글자가 비치고 테두리에서만 크게 휩니다. 유리를 가까이 본 세 컷을 지나 다섯 방울이 박마다 모양을 바꿉니다. 음악이 한 박 멈춘 사이 거꾸로 적힌 글자가 먼저 보이고, 드롭에서 렌즈가 덮으며 바로 세웁니다. 마지막에 렌즈는 제목의 마침표가 됩니다.",
@@ -669,7 +671,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "ascii", title: "아스키 아트 3D", subject: "글자로 지은 등대", skills: ["3D", "타이포", "빛과 색"], kind: "공간·카메라", seconds: 18, method: "WebGL·캔버스",
+    slug: "ascii", title: "아스키 아트 3D", subject: "글자로 지은 등대", effect: "글자와 기호를 점처럼 찍어 입체 그림을 만든다", skills: ["3D", "타이포", "빛과 색"], kind: "공간·카메라", seconds: 18, method: "WebGL·캔버스",
     tags: ["ASCII Art", "터미널 화면", "밝기를 글자로"],
     summary: "아스키 아트는 점에서 @까지, 빽빽함이 다른 문자로 밝고 어두움을 나타내는 기법입니다. 커서가 글자를 쏟아 바다와 등대를 3D로 짓고 불을 켭니다.",
     story: "밤바다의 등대가 글자로 무너져 내리고 터미널이 나타납니다. 바다, 바위, 탑, 하늘을 한 줄씩 입력하면 글자가 차례로 쌓입니다. 음악이 한 박 멈추고 커서만 깜박이다가, 그 자리에 등불이 켜지며 빛이 한 바퀴 돕니다. 그림을 글자로 바꾼 것이 아니라 3D 장면을 칸마다 계산해 문자를 골랐습니다.",
@@ -681,7 +683,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "datamosh", title: "데이터모시 전환", subject: "밀려온 장면", skills: ["전환·매치 컷", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 18, method: "WebGL·캔버스",
+    slug: "datamosh", title: "데이터모시 전환", subject: "밀려온 장면", effect: "앞 장면이 녹아 흐르듯 다음 장면에 끌려간다", skills: ["전환·매치 컷", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 18, method: "WebGL·캔버스",
     tags: ["Datamosh", "움직임 벡터", "장면 전환"],
     summary: "데이터모시는 앞 장면의 화소가 다음 장면의 움직임에 끌려가며 섞이는 장면 전환 기법입니다. 바다가 쓸려 가 사막이 되고, 사막은 새 떼의 하늘이 됩니다.",
     story: "해 질 녘 바다가 옆으로 쓸려 가면 오른쪽에서 사막이 밀려 들어옵니다. 모래 능선도 길게 끌려가며 새 떼가 나는 하늘로 바뀝니다. 음악이 한 박 멈추면 하늘이 네모 조각으로 갈라지고, 드롭에서 쏟아지며 바다, 사막, 새 떼를 한 번 더 빠르게 지나갑니다. 끝에는 제목이 앞 장면을 끌며 들어옵니다.",
@@ -693,7 +695,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "flow", title: "흐름장·반응 확산", subject: "저절로 자란다", skills: ["입자", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "WebGL 셰이더",
+    slug: "flow", title: "흐름장·반응 확산", subject: "저절로 자란다", effect: "선이 바람처럼 흐르고 무늬가 저절로 자란다", skills: ["입자", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 20, method: "WebGL 셰이더",
     tags: ["Flow Field", "Reaction–Diffusion", "컷 없는 한 숏"],
     summary: "흐름장은 바람 길을 따라 선을 흐르게 하는 기법이고, 반응 확산은 두 물질이 번지는 규칙으로 무늬를 저절로 키우는 기법입니다. 선이 점으로 모이고, 점에서 자란 무늬가 섬이 됩니다.",
     story: "바다 위를 흐르던 바람 길이 몇 개의 점으로 모입니다. 카메라가 내려가면 점이 고리로 자라고, 고리는 갈라져 산호 같은 무늬로 번집니다. 음악이 한 박 멈춘 뒤 카메라가 단숨에 하늘로 오르면, 지금까지 본 무늬가 섬 하나였음이 드러납니다. 손으로 그려 넣은 무늬는 없고, 컷도 없습니다.",
@@ -705,7 +707,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "chain", title: "골드버그 장치 (연쇄 반응)", subject: "구슬이 종에 닿기까지", skills: ["3D", "카메라 무빙", "박자 연출", "전환·매치 컷"], kind: "공간·카메라", seconds: 20, method: "WebGL·캔버스",
+    slug: "chain", title: "골드버그 장치 (연쇄 반응)", subject: "구슬이 종에 닿기까지", effect: "하나가 다음 하나를 건드려 연달아 움직인다", skills: ["3D", "카메라 무빙", "박자 연출", "전환·매치 컷"], kind: "공간·카메라", seconds: 20, method: "WebGL·캔버스",
     tags: ["Chain Reaction", "Rube Goldberg Machine", "트래킹 숏"],
     summary: "골드버그 장치는 작은 움직임 하나가 다음 물건을 차례로 건드리게 해 이야기를 끌고 가는 연출입니다. 빨간 구슬 하나가 레일, 도미노, 시소를 지나 종을 울립니다.",
     story: "선반 끝에서 떨어진 구슬이 지그재그 레일을 타고 내려와 첫 도미노를 건드립니다. 도미노가 곡선을 그리며 쓰러지고, 큰 도미노가 시소를 치면 공이 솟아 해를 가립니다. 둥근 공은 같은 자리의 종으로 바뀝니다. 종의 떨림은 빨간 실을 타고 선반으로 돌아가 다음 구슬을 굴리고, 마지막 장면이 첫 장면으로 이어집니다.",
@@ -717,7 +719,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "bullet", title: "불릿 타임", subject: "지각 5분 전", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 15, method: "WebGL·캔버스",
+    slug: "bullet", title: "불릿 타임", subject: "지각 5분 전", effect: "멈춘 시간 속을 카메라만 돌아다닌다", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 15, method: "WebGL·캔버스",
     tags: ["Bullet Time", "Arc Shot", "슬로 모션"],
     summary: "불릿 타임은 시간이 멈춘 듯한 장면 속을 카메라만 자유롭게 움직이는 기법입니다. 튀어 오른 아침 식사가 공중에 멈추고 초침만 갑니다.",
     story: "8시 55분에 자명종이 울리고 식탁이 덜컹합니다. 접시, 크루아상, 달걀, 커피가 튀어 오른 채 멈추면 \"딱 5분만,\"이라는 말이 뜨고, 카메라가 그 사이를 돌아 지나갑니다. 시간이 다시 흐르면 모두 박자에 맞춰 제자리에 내려앉고, \"멈춰 준다면.\"으로 문장이 끝납니다. 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
@@ -729,7 +731,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "knolling", title: "놀링", subject: "가방 하나", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 16, method: "WebGL·캔버스",
+    slug: "knolling", title: "놀링", subject: "가방 하나", effect: "물건을 줄 맞춰 늘어놓고 위에서 보여 준다", skills: ["3D", "카메라 무빙", "박자 연출"], kind: "공간·카메라", seconds: 16, method: "WebGL·캔버스",
     tags: ["Knolling", "Top View", "제품 연출"],
     summary: "놀링은 물건을 직각으로 가지런히 늘어놓고 바로 위에서 보여 주는 연출입니다. 하루치 짐 열일곱 가지가 쏟아져 줄을 맞춘 뒤 가방 하나로 들어갑니다.",
     story: "네이비 토트백에서 노트북, 공책, 우산, 헤드폰, 사과가 쏟아져 박자마다 제자리에 놓입니다. \"오늘 필요한 것 전부.\"가 뜨고 음악이 멈추면 가방이 일어서고, 카메라가 앞으로 내려오는 동안 짐이 하나씩 가방으로 들어갑니다. 지퍼가 잠긴 뒤 빈 바닥에는 가방과 \"하루가, 가방 하나에.\"만 남습니다. 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
@@ -741,7 +743,7 @@ export const MOTION_WORKS: MotionWork[] = [
     ],
   },
   {
-    slug: "round", title: "형태 매치 컷", subject: "둥근 것들", skills: ["전환·매치 컷", "3D", "빛과 색"], kind: "공간·카메라", seconds: 17, method: "WebGL·캔버스",
+    slug: "round", title: "형태 매치 컷", subject: "둥근 것들", effect: "모양이 닮은 물건이 같은 자리에서 바뀐다", skills: ["전환·매치 컷", "3D", "빛과 색"], kind: "공간·카메라", seconds: 17, method: "WebGL·캔버스",
     tags: ["Graphic Match", "Loop", "골든아워"],
     summary: "형태 매치 컷은 모양이 닮은 두 물건을 같은 자리, 같은 크기로 이어 붙여 장면을 바꾸는 기법입니다. 오렌지가 냄비, 시계, 톱니바퀴, 자전거 바퀴로 바뀝니다.",
     story: "화면 가운데의 동그라미는 그대로 있고 물건만 바뀝니다. 새벽빛이 노을로 기우는 동안 컷은 점점 빨라지고, 음악이 한 번 멈춘 뒤 둥근 물건이 모두 한자리에 모입니다. \"하루는 둥글다.\"와 \"돌고 돌아, 다시 아침.\"이 지나가면 오렌지로 다가가며 첫 장면으로 이어집니다. 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
@@ -750,6 +752,42 @@ export const MOTION_WORKS: MotionWork[] = [
       { name: "컷을 넘어 이어지는 움직임", note: "도는 각도와 카메라, 해의 움직임이 컷을 넘어 이어져 윤곽뿐 아니라 움직임도 맞습니다." },
       { name: "맞서는 바탕색", note: "물건마다 맞서는 색을 뒤에 깔아 윤곽이 또렷합니다." },
       { name: "끝없는 반복", note: "마지막 프레임이 첫 프레임으로 이어지고 \"다시 아침\"이라는 문구와 뜻이 맞습니다." },
+    ],
+  },
+  {
+    slug: "diaper", title: "크기 대비", subject: "작은 사람의 짐", effect: "큰 것 옆에 작은 것을 두어 뜻을 전한다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 16, method: "WebGL·캔버스",
+    tags: ["Scale Contrast", "Knolling", "역광"],
+    summary: "크기 대비는 큰 것과 작은 것을 나란히 놓아 차이로 말하는 연출입니다. 손바닥만 한 아기 신발 옆에, 그 아기의 짐으로 가득 찬 커다란 가방이 섭니다.",
+    story: "\"잠깐 나갔다 올게요.\" 가방에서 기저귀, 젖병, 물티슈, 여벌 옷이 쏟아져 줄을 맞추는데 가운데 한 칸만 비어 있습니다. 음악이 멈추고 그 칸에 아기 신발이 놓입니다. 짐이 모두 들어가고 토끼 인형이 얼굴을 내밀면, 가방과 신발만 남아 \"아이가 작을수록, 가방은 커진다.\"로 끝납니다. 가방, 숟가락, 바나나의 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
+    techniques: [
+      { name: "크기 대비", note: "커다란 가방과 작은 신발만 남겨, 설명 없이도 크기 차이가 먼저 보이게 합니다." },
+      { name: "빈칸 남기기", note: "줄을 맞춘 물건들 사이에 한 칸을 비워 두면 눈이 그 자리에 머뭅니다. 주인공은 그 칸에 놓입니다." },
+      { name: "무음 뒤의 접사", note: "음악을 잠깐 멈춘 뒤 신발을 가까이에서 잡아 작은 물건을 크게 들려줍니다." },
+      { name: "역광으로 끝맺기", note: "빛을 뒤로 옮겨 가방과 신발의 그림자가 앞으로 길게 떨어지게 합니다." },
+    ],
+  },
+  {
+    slug: "fieldtrip", title: "타임랩스 조명", subject: "내일", effect: "카메라는 두고 빛만 움직여 밤을 아침으로 바꾼다", skills: ["빛과 색", "3D", "박자 연출"], kind: "공간·카메라", seconds: 17, method: "WebGL·캔버스",
+    tags: ["Time-lapse Lighting", "골든아워", "달빛"],
+    summary: "타임랩스 조명은 카메라를 거의 그대로 두고 빛과 그림자만 빠르게 움직여 시간이 흐른 것을 보여 주는 기법입니다. 체험학습 전날 밤이 몇 초 만에 아침이 됩니다.",
+    story: "스탠드 불빛 아래에서 도시락과 돗자리를 배낭에 넣었다가 쏟고, 다시 넣습니다. \"몇 번을 다시 쌌다.\" 불이 꺼지면 달빛 창 그림자가 바닥을 쓸고, 새벽빛이 모자를 스치며 골든아워 아침이 옵니다. 배낭이 떠난 자리에는 햇빛과 \"설렘은 전날 밤부터\"만 남습니다. 수건과 귤의 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
+    techniques: [
+      { name: "타임랩스 조명", note: "스탠드, 달, 새벽, 아침의 빛을 차례로 바꾸고 해의 방향을 움직여 하룻밤을 4초에 보냅니다." },
+      { name: "창 그림자", note: "화면 밖 창틀의 그림자가 바닥을 지나가 시간이 흐르는 것이 눈에 보입니다." },
+      { name: "점점 빨라지는 되풀이", note: "짐을 세 번 싸고 두 번 쏟는데, 갈수록 간격을 좁혀 들뜬 마음을 박자로 보여 줍니다." },
+      { name: "비우고 끝내기", note: "배낭이 떠난 뒤 햇빛만 남겨 기다리던 날이 왔다는 것을 말없이 알립니다." },
+    ],
+  },
+  {
+    slug: "grow", title: "바꿔치기 컷", subject: "한 뼘", effect: "가운데는 그대로 두고 둘레의 물건만 휙휙 바꾼다", skills: ["전환·매치 컷", "3D", "빛과 색", "박자 연출"], kind: "공간·카메라", seconds: 16, method: "WebGL·캔버스",
+    tags: ["Substitution Splice", "Match Cut", "사계절 빛"],
+    summary: "바꿔치기 컷은 카메라를 멈춰 두고 같은 자리의 물건만 다른 것으로 바꾸는 편집 기법입니다. 책가방은 그대로인데 크레용이 연필로, 연필이 볼펜으로 바뀌며 아이가 자랍니다.",
+    story: "책가방 둘레의 여덟 자리가 학년마다 바뀝니다. 그림책은 공책과 교과서를 지나 노트북이 되고, 실내화는 점점 커집니다. 빛은 봄에서 겨울로 흐르고 가방은 조금씩 바랩니다. 누워 있던 가방이 같은 윤곽으로 일어선 장면에 첫 장면의 크레용이 굴러 오고, \"가방은 그대로인데, 네가 자랐다.\"로 끝납니다. 볼펜, 공책, 안경, 헤드폰, 열쇠, 삼각자, 과일의 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
+    techniques: [
+      { name: "바꿔치기 컷", note: "카메라와 가방을 고정하고 둘레의 물건만 같은 자리에서 바꿔 시간이 흐른 것을 보여 줍니다." },
+      { name: "닮은 윤곽끼리 잇기", note: "크레용, 연필, 볼펜처럼 모양과 방향이 닮은 물건으로 바꾸어 눈이 자리를 놓치지 않게 합니다." },
+      { name: "점점 빨라지는 컷", note: "한 바퀴씩 천천히 바뀌다가 끝에는 화면 전체가 0.125초마다 바뀝니다." },
+      { name: "누운 가방에서 선 가방으로", note: "위에서 본 가방과 앞에서 본 가방의 윤곽을 맞춰, 바닥이 교실 벽으로 바뀌어도 자연스럽게 이어집니다." },
     ],
   },
 ];

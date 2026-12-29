@@ -37,6 +37,7 @@ export default async function Page({ params }: Props) {
         <div className="motion-detail-main">
           <div className="motion-card-kind">{work.kind}</div>
           <h1>{work.title}</h1>
+          <p className="motion-effect">{work.effect}</p>
           <div className="motion-subject">{work.subject}</div>
           <p className="motion-lead">{work.summary}</p>
           <p>{work.story}</p>
