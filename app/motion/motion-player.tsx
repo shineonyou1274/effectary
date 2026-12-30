@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MotionVariant } from "../../lib/motion-works";
-
-export type MotionBeats = {
-  bpm: number;
-  duration: number;
-  sections: { type: string; start: number; end: number }[];
-  silences: number[][];
-  drop: number | null;
-  logo: number | null;
-};
+import type { MotionBeats, MotionVariant } from "../../lib/motion-works";
 
 // 구간 이름과 색 묶음. 연타·무음·드롭·로고는 모든 작품이 같은 색을 씁니다.
 const SECTION: Record<string, [string, string]> = {
@@ -23,11 +14,12 @@ const SECTION: Record<string, [string, string]> = {
 
 function clock(seconds: number) { return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`; }
 
-export default function MotionPlayer({ title, variants, beats }: { title: string; variants: MotionVariant[]; beats?: MotionBeats }) {
+export default function MotionPlayer({ title, variants, beats: workBeats }: { title: string; variants: MotionVariant[]; beats?: MotionBeats }) {
   const [index, setIndex] = useState(0);
   const [time, setTime] = useState(0);
   const video = useRef<HTMLVideoElement>(null);
   const current = variants[index];
+  const beats = current.beats ?? workBeats;
 
   // 재생 위치를 화면 주사율에 맞춰 읽어 박자 띠의 바늘이 끊기지 않게 합니다.
   useEffect(() => {

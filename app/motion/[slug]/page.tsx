@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MOTION_WORKS, findMotionWork } from "../../../lib/motion-works";
+import { MOTION_WORKS, findMotionWork, type MotionBeats } from "../../../lib/motion-works";
 import MotionHeader from "../motion-header";
-import MotionPlayer, { type MotionBeats } from "../motion-player";
+import MotionPlayer from "../motion-player";
 import MotionPrompt from "../motion-prompt";
 import motionData from "../../../lib/motion-data.json";
 import "../motion.css";
