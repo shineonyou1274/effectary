@@ -1,4 +1,4 @@
-export const RESOURCE_CATEGORIES = ["전체", "색상·조합", "폰트", "이미지·이모지", "아바타", "배우기"] as const;
+export const RESOURCE_CATEGORIES = ["전체", "색상·조합", "폰트", "이미지·이모지", "아바타", "디자인 시스템", "배우기"] as const;
 export const RESOURCES = [
   { name: "Adobe Color", category: "색상·조합", mark: "◐", description: "색상 테마와 어울리는 조합을 찾을 때", how: "원하는 분위기의 테마를 고르고 색상 코드를 가져오세요.", url: "https://color.adobe.com/", type: "웹 도구" },
   { name: "Google Fonts", category: "폰트", mark: "Aa", description: "한글·영문 웹폰트를 함께 고를 때", how: "미리보기 문장을 입력하고 굵기를 고른 뒤 웹 연결 코드나 폰트 파일을 사용하세요.", url: "https://fonts.google.com/", type: "웹폰트·다운로드" },
@@ -11,6 +11,8 @@ export const RESOURCES = [
   { name: "React Nice Avatar", category: "아바타", mark: "◡", description: "얼굴·머리·의상을 조합한 프로필이 필요할 때", how: "프로젝트 문서의 온라인 편집기에서 먼저 체험하고, 앱에는 React 컴포넌트로 넣으세요.", url: "https://github.com/dapi-labs/react-nice-avatar", type: "편집기·React" },
   { name: "Notion Faces", category: "아바타", mark: "✎", description: "Notion 공식 초상화 도구를 찾을 때", how: "공식 안내에서 초상화 만들기로 이동해 얼굴과 소품을 조합하세요.", url: "https://www.notion.com/help/notion-faces", type: "Notion 공식" },
   { name: "Notion Avatar Maker", category: "아바타", mark: "◎", description: "Notion풍 아바타를 만드는 별도 도구", how: "얼굴·머리·소품을 조합해 사용하세요. Notion 공식 서비스와는 별개 프로젝트입니다.", url: "https://notion-avatar.app/", type: "커뮤니티 도구" },
+  { name: "DESIGN.md Library", category: "디자인 시스템", mark: "#", description: "AI에게 화면의 분위기를 글로 정해 주고 싶을 때", how: "미니멀, 글래스 같은 스타일이나 업종으로 고른 뒤 DESIGN.md 내용을 복사해 프로젝트 맨 위 폴더에 넣고, AI에게 이 파일대로 만들어 달라고 하세요. 영어 사이트입니다. 스타일 파일은 CC BY 4.0이라 출처를 적어야 하고, 브랜드 파일은 참고만 하세요.", url: "https://designmd.app/library", type: "DESIGN.md 모음" },
+  { name: "oh-my-design", category: "디자인 시스템", mark: "▤", description: "한국·일본·대만 서비스의 색, 글꼴, 버튼을 참고할 때", how: "업종이나 서비스 이름으로 찾아 색상 값과 글꼴, 버튼 모양을 살펴보세요. Claude Code 같은 AI 도구에 연결해서 물어볼 수도 있습니다. 로그인 없이 무료입니다. 디자인과 로고의 권리는 각 회사에 있으니 그대로 베끼지 마세요.", url: "https://oh-my-design.kr/design-systems", type: "실제 서비스 사례" },
   { name: "Bootstrap", category: "배우기", mark: "B", description: "준비된 버튼·카드·메뉴로 웹 화면을 만들 때", how: "아래 시작 예제를 복사해서 index.html로 저장한 뒤 브라우저에서 열어보세요.", url: "https://getbootstrap.com/docs/5.3/getting-started/introduction/", type: "UI 부품 도구" },
   { name: "Codecademy", category: "배우기", mark: "</>", description: "코드를 직접 입력하면서 웹 제작을 배울 때", how: "HTML & CSS부터 시작해 페이지 구조와 꾸미기를 익히세요. 강좌별 이용 범위는 사이트에서 확인하세요.", url: "https://www.codecademy.com/", type: "코딩 학습" },
 ];

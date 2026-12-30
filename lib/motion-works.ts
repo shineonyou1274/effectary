@@ -9,7 +9,9 @@ export type MotionTechnique = { name: string; note: string };
 export const MOTION_SKILLS = ["전환·매치 컷", "카메라 무빙", "타이포", "입자", "3D", "빛과 색", "박자 연출", "애니메이션 원칙", "UI·데이터"] as const;
 export type MotionSkill = (typeof MOTION_SKILLS)[number];
 
-export type MotionVariant = { label: string; file: string; ratio: "16:9" | "9:16" | "1:1"; poster?: string };
+export type MotionBeats = { bpm: number; duration: number; sections: { type: string; start: number; end: number }[]; silences: number[][]; drop: number | null; logo: number | null };
+// 화면 비율마다 길이가 다르면 beats 에 그 판의 박자 구조를 따로 적습니다.
+export type MotionVariant = { label: string; file: string; ratio: "16:9" | "9:16" | "1:1"; poster?: string; beats?: MotionBeats };
 
 export type MotionWork = {
   slug: string;
@@ -758,12 +760,16 @@ export const MOTION_WORKS: MotionWork[] = [
     slug: "diaper", title: "크기 대비", subject: "작은 사람의 짐", effect: "큰 것 옆에 작은 것을 두어 뜻을 전한다", skills: ["3D", "카메라 무빙", "빛과 색"], kind: "공간·카메라", seconds: 16, method: "WebGL·캔버스",
     tags: ["Scale Contrast", "Knolling", "역광"],
     summary: "크기 대비는 큰 것과 작은 것을 나란히 놓아 차이로 말하는 연출입니다. 손바닥만 한 아기 신발 옆에, 그 아기의 짐으로 가득 찬 커다란 가방이 섭니다.",
-    story: "\"잠깐 나갔다 올게요.\" 가방에서 기저귀, 젖병, 물티슈, 여벌 옷이 쏟아져 줄을 맞추는데 가운데 한 칸만 비어 있습니다. 음악이 멈추고 그 칸에 아기 신발이 놓입니다. 짐이 모두 들어가고 토끼 인형이 얼굴을 내밀면, 가방과 신발만 남아 \"아이가 작을수록, 가방은 커진다.\"로 끝납니다. 가방, 숟가락, 바나나의 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
+    story: "\"잠깐 나갔다 올게요.\" 가방에서 기저귀, 젖병, 물티슈, 여벌 옷이 쏟아져 줄을 맞추는데 가운데 한 칸만 비어 있습니다. 음악이 멈추고 그 칸에 아기 신발이 놓입니다. 짐이 모두 들어가고 토끼 인형이 얼굴을 내밀면, 가방과 신발만 남아 \"아이가 작을수록, 가방은 커진다.\"로 끝납니다. 세로판은 신발에서 시작해 컷 없이 한 바퀴 돌아 첫 화면으로 이어지는 12초짜리로 새로 짰습니다. 가방, 숟가락, 바나나의 3D 모델은 NVIDIA SimReady Assets(CC BY 4.0, huggingface.co/datasets/nvidia/simready-assets)를 고쳐 썼습니다.",
     techniques: [
       { name: "크기 대비", note: "커다란 가방과 작은 신발만 남겨, 설명 없이도 크기 차이가 먼저 보이게 합니다." },
       { name: "빈칸 남기기", note: "줄을 맞춘 물건들 사이에 한 칸을 비워 두면 눈이 그 자리에 머뭅니다. 주인공은 그 칸에 놓입니다." },
       { name: "무음 뒤의 접사", note: "음악을 잠깐 멈춘 뒤 신발을 가까이에서 잡아 작은 물건을 크게 들려줍니다." },
       { name: "역광으로 끝맺기", note: "빛을 뒤로 옮겨 가방과 신발의 그림자가 앞으로 길게 떨어지게 합니다." },
+    ],
+    variants: [
+      { label: "가로 16:9", file: "diaper", ratio: "16:9" },
+      { label: "세로 9:16", file: "diaper-vertical", ratio: "9:16", beats: { bpm: 120, duration: 12, sections: [{ type: "intro", start: 0, end: 1.3 }, { type: "groove", start: 1.3, end: 5.5 }, { type: "silence", start: 5.5, end: 6 }, { type: "drop", start: 6, end: 8.75 }, { type: "logo", start: 8.75, end: 12 }], silences: [[5.525, 5.975]], drop: 6, logo: 8.75 } },
     ],
   },
   {
